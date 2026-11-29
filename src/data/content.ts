@@ -97,3 +97,24 @@ export function excerpt(p: NewsPost, len = 110) {
   const t = p.body.join(" ")
   return t.length > len ? t.slice(0, len).trimEnd() + "…" : t
 }
+
+/** Topic chips for the resource library (matched on title and opening lines). */
+export const topics = [
+  { key: "boiler", label: "보일러", re: /보일러|boiler|월동/i },
+  { key: "labor", label: "노동 · 임금", re: /노동|임금|wage|I-9|병가|sick leave|최저|서류미비/i },
+  { key: "license", label: "라이센스 · 규정", re: /라이센스|license|DEC|FDNY|소방|PART232|permit|variance|하이드로|compressor|규정/i },
+  { key: "env", label: "환경 · DEP", re: /DEP|CATS|right to know|폐기|쓰레기|waste|SAFE/i },
+  { key: "insurance", label: "보험", re: /보험/ },
+  { key: "card", label: "카드 · 결제", re: /cash discount|카드|credit/i },
+  { key: "wet", label: "웻크린", re: /웻크린|wet clean/i },
+  { key: "events", label: "행사 · 모임", re: /모임|파티|행사|송년|세미나 안내|오픈 하우스|봉사자/ },
+] as const
+export type TopicKey = (typeof topics)[number]["key"]
+
+export function topicsOf(r: Resource): TopicKey[] {
+  const text = `${r.title} ${r.body.slice(0, 2).join(" ")}`
+  return topics.filter((t) => t.re.test(text)).map((t) => t.key)
+}
+
+export const getResource = (cat: ResourceCategory, uid: number) => resources.find((r) => r.category === cat && r.uid === uid)
+export const resourceHref = (cat: ResourceCategory, uid: number) => `/resources#doc-${cat}-${uid}`

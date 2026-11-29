@@ -69,6 +69,7 @@ export type NavItem = { href: string; label: string; en: string }
 
 export const nav: NavItem[] = [
   { href: "/about", label: "협회소개", en: "About" },
+  { href: "/help", label: "도움받기", en: "Help" },
   { href: "/history", label: "연혁", en: "History" },
   { href: "/leadership", label: "임원", en: "Leadership" },
   { href: "/news", label: "협회소식", en: "News" },
@@ -339,12 +340,130 @@ export const timeline: TimelineYear[] = [
   },
 ]
 
-/** Quick links surfaced on the home page */
-export const keyTopics = [
-  { label: "Right to Know 보고", note: "매년 2월 세미나", href: "/resources#edu" },
-  { label: "DEP CATS", note: "Clean Air Tracking System", href: "/resources#edu" },
-  { label: "보일러 관리 · 인스펙션", note: "DOB NOW, 점검 로그", href: "/resources#equip" },
-  { label: "최저임금 · 노동법", note: "I-9, 유급 병가 고지", href: "/resources#edu" },
-] as const
-
 export const social: { label: string; href: string }[] = []
+
+export type DocRef = { cat: "notice" | "edu" | "equip"; uid: number }
+export type HelpItem = {
+  id: string
+  q: string
+  know: string[]
+  docs: DocRef[]
+  news?: string[]
+  partners?: string[]
+  email?: { subject: string; label: string }
+}
+
+/**
+ * 도움받기: member problems mapped to the association's own guides, reports
+ * and partners. Every statement comes from kcany.org posts and resources.
+ */
+export const help: HelpItem[] = [
+  {
+    id: "ticket",
+    q: "시정부 티켓이나 벌금 고지서를 받았어요",
+    know: [
+      "세탁소는 빌딩국(DOB), 환경보호국(DEP), 소방국(FDNY), 소비자보호국 등 여러 기관과 연결되어 있습니다. 협회가 티켓 유형과 벌금 내용을 한국어로 정리해 두었습니다.",
+      "보일러 검사 결과를 수년간 확인하지 않아 지난 6년치 벌금 $6,000을 한꺼번에 받은 회원 업소도 있었습니다. 혼자 고민하지 말고 협회에 먼저 연락해 주세요.",
+    ],
+    docs: [{ cat: "edu", uid: 4 }, { cat: "edu", uid: 28 }, { cat: "edu", uid: 8 }],
+    news: ["2024-04-02", "2024-03-04"],
+  },
+  {
+    id: "boiler",
+    q: "보일러 인스펙션 결과는 어떻게 확인하나요?",
+    know: [
+      "검사를 받은 뒤 결과가 FAILED여도 따로 알려 주는 곳이 없습니다. DOB NOW에 로그인해 진행 상황을 직접 확인해야 합니다.",
+      "FAILED 상태로 그 해를 넘기면 $1,000 벌금이 부과됩니다. 협회는 DOB와 만나 보일러 인스펙션 다변화를 계속 요구하고 있습니다.",
+    ],
+    docs: [{ cat: "equip", uid: 19 }, { cat: "equip", uid: 21 }, { cat: "equip", uid: 32 }, { cat: "equip", uid: 24 }, { cat: "equip", uid: 23 }, { cat: "equip", uid: 20 }],
+    news: ["2024-07-21", "2026-03-19"],
+    partners: ["한미 보일러", "US Boiler & Welding"],
+  },
+  {
+    id: "insurance",
+    q: "보험사에서 갱신 거절(퇴출) 통보를 받았어요",
+    know: [
+      "보험사에서 퇴출되면 보일러 인스펙션과 연계된 새 보험사를 찾기가 어렵습니다.",
+      "협회가 보험사와 함께 가게보험과 종업원 상해보험 공동가입 프로그램을 추진하고 있습니다. 종업원 상해보험은 손실률이 낮으면 환급도 받을 수 있습니다. 보험 Policy 사본을 협회 이메일로 보내 주세요.",
+    ],
+    docs: [{ cat: "notice", uid: 58 }],
+    news: ["2025-09-07", "2026-01-11"],
+    partners: ["ARC 종합보험", "베스트 종합보험"],
+    email: { subject: "보험 공동가입 Policy 제출", label: "Policy 이메일로 보내기" },
+  },
+  {
+    id: "labor",
+    q: "직원을 고용하고 있어요 (최저임금 · 노동법)",
+    know: [
+      "해마다 바뀌는 최저임금 포스터를 출력해 가게 앞에 붙여야 불이익을 당하지 않습니다. 직원 유급 병가 고지문(한국어)과 I-9 작성 방법도 정리해 두었습니다.",
+      "종업원이 업주를 상대로 하는 임금 청구 소송에 대한 정보와 노동법 세미나 내용, 노동법 변호사 연락처를 참고하세요.",
+    ],
+    docs: [{ cat: "edu", uid: 65 }, { cat: "edu", uid: 57 }, { cat: "edu", uid: 56 }, { cat: "edu", uid: 38 }],
+    news: ["2025-02-23"],
+    partners: ["이화경 노동법 변호사"],
+  },
+  {
+    id: "license",
+    q: "라이센스 갱신과 장비 규정이 궁금해요 (Perc · 하이드로카본)",
+    know: [
+      "Perc 머신 업소는 Owner & Manager, Operator 라이센스를, 하이드로카본 업소는 C93과 A23(에어 컴프레서) 라이센스를 유지해야 합니다. 만료일 전에 꼭 재발급 신청하세요.",
+      "주정부(NYSDEC) 세탁소 규정, 소방국이 정의하는 세탁소, DEC 인스펙션 요령도 한국어로 옮겨 두었습니다.",
+    ],
+    docs: [{ cat: "edu", uid: 36 }, { cat: "edu", uid: 41 }, { cat: "edu", uid: 30 }, { cat: "edu", uid: 6 }, { cat: "edu", uid: 3 }, { cat: "edu", uid: 9 }, { cat: "edu", uid: 7 }],
+    partners: ["INNO CLEAN", "CleanAir Supply"],
+  },
+  {
+    id: "rtk",
+    q: "Right to Know 보고와 DEP CATS는 어떻게 하나요?",
+    know: [
+      "협회는 매년 2월 중순 Right to Know 보고 준비 세미나를 열고, 세미나 현장에서 접수를 돕기도 합니다.",
+      "DEP CATS(Clean Air Tracking System)에서 Air Permit 신청, 갱신, 수정을 직접 할 수 있습니다.",
+    ],
+    docs: [{ cat: "edu", uid: 5 }, { cat: "notice", uid: 43 }],
+    news: ["2024-02-25"],
+  },
+  {
+    id: "card",
+    q: "카드 수수료를 줄이고 싶어요 (Cash Discount Program)",
+    know: [
+      "현금 할인 방식으로 카드 수수료를 고객이 부담하도록 하는 프로그램입니다. 규정을 어기면 티켓을 받을 수 있으니 위반 사례를 꼭 확인하세요.",
+    ],
+    docs: [{ cat: "edu", uid: 31 }, { cat: "edu", uid: 42 }, { cat: "notice", uid: 25 }],
+    partners: ["FIRMUS CARD"],
+  },
+  {
+    id: "gate",
+    q: "보안게이트(셔터) 70% 투명화 법이 궁금해요",
+    know: [
+      "Local Law 75 of 2009는 상업용 건물 보안 셔터의 투명도 기준을 정한 법입니다. 2026년 5월 협회 공지에 따르면 시행이 일시 보류되었습니다.",
+    ],
+    docs: [{ cat: "notice", uid: 67 }, { cat: "notice", uid: 68 }],
+    news: ["2026-05-19"],
+  },
+]
+
+/** English summary for city agencies, elected officials, press and vendors. */
+export const english = {
+  title: "The Korean Cleaners Association of New York",
+  lede: "Since 1978, KCANY has represented Korean-owned dry cleaners across New York City: speaking for them before city and state agencies, translating regulations into Korean, and bringing owners together.",
+  facts: [
+    { k: "Founded", v: "April 15, 1978" },
+    { k: "Korean-owned cleaners in the NYC area", v: "1,000+" },
+    { k: "Current board", v: "31st term" },
+    { k: "Office", v: "1332 Nostrand Ave., Brooklyn, NY 11226" },
+  ],
+  work: [
+    { t: "Advocacy", b: "Members of the board meet regularly with city agencies, including the Department of Small Business Services, the Department of Buildings, DEP and FDNY, on boiler inspections, ticketing, and Korean-language access to licensing exams." },
+    { t: "Education", b: "Annual Right to Know and DEP CATS seminars, plus workshops on labor law, I-9 compliance, wet cleaning, DOB NOW accounts and retirement planning, all in Korean." },
+    { t: "Shared benefits", b: "A group program for store and workers' compensation insurance, group purchasing of supplies, and guidance on Cash Discount Programs and MWBE certification." },
+    { t: "Community", b: "New Year and year-end gatherings, golf and fishing tournaments, and charity drives, including 95 boxes of winter clothing donated to NY Care in 2024 with Assemblymember Ron Kim and the Asian American Federation." },
+  ],
+  record: [
+    { d: "Mar 2026", t: "Zoom meeting with DOB and Council Member Sandra Ung's office on boiler inspections and insurers" },
+    { d: "Apr 2024", t: "Roundtable with city agencies at the SBS office, One Liberty Plaza" },
+    { d: "Feb 2024", t: "Roundtable with the Mayor of New York City" },
+    { d: "Feb 2024", t: "Winter clothing donation for newly arrived refugees, delivered to NY Care" },
+    { d: "May 2023", t: "Press conference with nail salon owners urging passage of a bill to help small businesses pay for new environmental requirements" },
+  ],
+  contactNote: "We work in Korean and English. Email is the best way to reach the board.",
+}
