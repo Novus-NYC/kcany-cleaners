@@ -4,18 +4,18 @@ import { IBM_Plex_Mono, IBM_Plex_Sans_KR, Noto_Serif_KR } from "next/font/google
 import Nav from "@/components/Nav"
 import Footer from "@/components/Footer"
 import RevealObserver from "@/components/RevealObserver"
-import { org } from "@/data/site"
+import { contact, org } from "@/data/site"
 import { SIZE_SCRIPT } from "@/lib/textSize"
 
 const serif = Noto_Serif_KR({
-  weight: ["500", "700", "900"],
+  weight: ["700", "900"],
   subsets: ["latin"],
   preload: false,
   display: "swap",
   variable: "--font-serif",
 })
 const sans = IBM_Plex_Sans_KR({
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600"],
   subsets: ["latin"],
   preload: false,
   display: "swap",
@@ -40,15 +40,35 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ko_KR",
     siteName: `${org.nameKo} · ${org.nameEn}`,
-    images: [{ url: "/images/story/newyear-2025.jpg", width: 1800, height: 1350, alt: "2025년 세탁인 신년파티에 참석한 회원들" }],
   },
   twitter: { card: "summary_large_image" },
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0f1b2d",
+  themeColor: "#022862",
   width: "device-width",
   initialScale: 1,
+}
+
+/** Organization data for search engines (name, address, phone, founding date). */
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: org.nameKo,
+  alternateName: [org.nameEn, org.short],
+  url: org.url,
+  logo: `${org.url}/icon.png`,
+  foundingDate: "1978-04-15",
+  email: contact.email,
+  telephone: "+1-929-502-8322",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: contact.address.street,
+    addressLocality: contact.address.city,
+    addressRegion: contact.address.state,
+    postalCode: contact.address.zip,
+    addressCountry: "US",
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -58,13 +78,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" + SIZE_SCRIPT }} />
       </head>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-canary focus:px-4 focus:py-2 focus:text-ink">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-sky focus:px-4 focus:py-2 focus:text-ink">
           본문 바로가기
         </a>
         <Nav />
         <main id="main">{children}</main>
         <Footer />
         <RevealObserver />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </body>
     </html>
   )

@@ -21,7 +21,7 @@ declare global {
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
 
 /** Serve textures through the Next image optimizer at a size that suits the frame. */
-const texUrl = (src: string, w: number) => `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=80`
+const texUrl = (src: string, w: number) => `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=72`
 
 export default function StoryScene({ children, label, chapters, slides }: { children: ReactNode; label: string; chapters: string[]; slides: StorySlide[] }) {
   const rootRef = useRef<HTMLElement>(null)
@@ -158,7 +158,7 @@ export default function StoryScene({ children, label, chapters, slides }: { chil
     const texWidth = () => {
       const r = frame.getBoundingClientRect()
       const need = r.width * Math.min(window.devicePixelRatio || 1, dprCap)
-      return need > 1250 ? 1920 : need > 900 ? 1200 : 1080
+      return need > 1500 ? 1920 : need > 1000 ? 1200 : 1080
     }
     const load = async (i: number) => {
       if (!scene || scene.has(i) || loading.has(i)) return
@@ -183,11 +183,11 @@ export default function StoryScene({ children, label, chapters, slides }: { chil
         loading.delete(i)
       }
     }
-    const preload = async (from: number) => {
-      const order = slides.map((_, i) => i).sort((a, b) => Math.abs(a - from) - Math.abs(b - from))
-      for (const i of order) {
+    // only the print on screen and its neighbours; the rest load as the reader gets close
+    const loadNear = async (k: number) => {
+      for (const i of [k, k + 1, k - 1]) {
         if (disposed) return
-        await load(i)
+        if (i >= 0 && i < N) await load(i)
       }
     }
 
@@ -218,7 +218,7 @@ export default function StoryScene({ children, label, chapters, slides }: { chil
         if (next !== target) {
           target = next
           targetSince = time
-          void load(target)
+          void loadNear(target)
         }
       }
       if (pressing) {
@@ -296,7 +296,7 @@ export default function StoryScene({ children, label, chapters, slides }: { chil
       target = shapeA = shapeB = Math.round(raw)
       lastRaw = raw
       setCaption(shapeA)
-      void preload(shapeA)
+      void loadNear(shapeA)
       schedule()
     }
 

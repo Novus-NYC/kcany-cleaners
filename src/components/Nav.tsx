@@ -86,7 +86,7 @@ export default function Nav() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/")
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${surface} ${dark ? "text-steam" : "text-ink"}`}>
+    <header data-theme={dark ? "dark" : "light"} className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${surface} ${dark ? "text-steam" : "text-ink"}`}>
       <div className="shell flex h-nav items-center justify-between gap-6">
         <Link href="/" className="group flex items-center gap-3" aria-label={`${org.nameKo} 홈`}>
           <Image
@@ -121,6 +121,9 @@ export default function Nav() {
 
         <div className="flex items-center gap-3">
           <TextSize className="hidden lg:flex" />
+          <Link href="/en" lang="en" hrefLang="en" className="hidden h-10 items-center px-1 font-mono text-[0.85rem] font-medium tracking-[0.08em] underline-offset-4 hover:underline lg:inline-flex" title="English">
+            EN
+          </Link>
           <Link href={primaryCta.href} className="btn btn-primary hidden !min-h-[2.6rem] whitespace-nowrap !px-4 text-[0.95rem] sm:inline-flex">
             {primaryCta.label}
           </Link>
@@ -154,6 +157,7 @@ export default function Nav() {
           role="dialog"
           aria-modal="true"
           aria-label="전체 메뉴"
+          data-theme="dark"
           className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-ink text-steam"
         >
           <div className="shell flex h-nav shrink-0 items-center justify-between">
@@ -193,6 +197,10 @@ export default function Nav() {
                 </li>
               ))}
             </ul>
+            <Link href="/en" lang="en" className="mt-6 flex items-baseline justify-between border-b border-line-dark py-3">
+              <span className="font-serif text-[1.3rem] font-bold">English</span>
+              <span className="font-mono text-[0.75rem] tracking-[0.14em] text-muted-dark">ABOUT KCANY</span>
+            </Link>
             <Link href={primaryCta.href} className="btn btn-primary mt-8 w-full">
               {primaryCta.label} <span className="arrow" aria-hidden="true">→</span>
             </Link>

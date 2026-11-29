@@ -52,6 +52,11 @@ export default function Footer() {
                     회원 가입
                   </Link>
                 </li>
+                <li>
+                  <Link href="/en" lang="en" className="link-u">
+                    English
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>

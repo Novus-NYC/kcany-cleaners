@@ -4,8 +4,8 @@ import CountUp from "@/components/CountUp"
 import SplitWords from "@/components/SplitWords"
 import StoryScene, { type StorySlide } from "@/components/story/StoryScene"
 import { ArrowLink, Photo, Tag } from "@/components/ui"
-import { excerpt, formatDate, img, news, resources } from "@/data/content"
-import { board, contact, dues, insuranceProgram, keyTopics, nextGathering, org, partners, together } from "@/data/site"
+import { excerpt, formatDate, img, news } from "@/data/content"
+import { board, contact, dues, help, insuranceProgram, nextGathering, org, partners, together } from "@/data/site"
 
 const years = new Date().getFullYear() - org.founded.year
 
@@ -57,7 +57,6 @@ function Chapter({ children, index, hero }: { children: React.ReactNode; index: 
 export default function HomePage() {
   const lead = news[0]
   const more = news.slice(1, 4)
-  const docs = resources.filter((r) => r.category !== "notice").slice(0, 5)
   const president = board[0]
 
   return (
@@ -105,13 +104,13 @@ export default function HomePage() {
           <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line-dark pt-5">
             <div>
               <dt className="font-mono text-[0.78rem] tracking-[0.1em] text-muted-dark">한인 오너</dt>
-              <dd className="font-serif text-[2.2rem] font-black text-canary">
+              <dd className="font-serif text-[2.2rem] font-black text-sky">
                 <CountUp to={1000} suffix="+" />
               </dd>
             </div>
             <div>
               <dt className="font-mono text-[0.78rem] tracking-[0.1em] text-muted-dark">최대 점유율</dt>
-              <dd className="font-serif text-[2.2rem] font-black text-canary">{org.shareLabel}</dd>
+              <dd className="font-serif text-[2.2rem] font-black text-sky">{org.shareLabel}</dd>
             </div>
           </dl>
         </Chapter>
@@ -121,12 +120,12 @@ export default function HomePage() {
           <Tag>함께</Tag>
           <h2 className="mt-5 text-[2rem] font-bold leading-[1.2] sm:text-[2.8rem]">{together[0].title}</h2>
           <p className="mt-5 text-steam/85">{together[0].body}</p>
-          <p className="mt-4 font-mono text-[0.85rem] tracking-[0.06em] text-canary">신년 모임 · 송년의 밤 · 골프대회 · 낚시대회 · 야유회</p>
+          <p className="mt-4 font-mono text-[0.85rem] tracking-[0.06em] text-sky">신년 모임 · 송년의 밤 · 골프대회 · 낚시대회 · 야유회</p>
         </Chapter>
 
         {/* 4 · advocacy */}
         <Chapter index={4}>
-          <Tag tone="coral">대변</Tag>
+          <Tag tone="blue">대변</Tag>
           <h2 className="mt-5 text-[2rem] font-bold leading-[1.2] sm:text-[2.8rem]">규제 앞에서, 협회가 먼저 섭니다.</h2>
           <p className="mt-5 text-steam/85">
             보일러 인스펙션과 DOB 티켓, Perc 머신 규제, Right to Know 보고와 DEP CATS까지. 협회는 시정부와 직접 만나 회원 업소의 목소리를 전하고, 바뀐 규정을 한국어로 풀어 알립니다.
@@ -151,7 +150,7 @@ export default function HomePage() {
           <Tag>{dues.currentYear} 협회비</Tag>
           <h2 className="mt-5 text-[2rem] font-bold leading-[1.2] sm:text-[2.8rem]">함께하면 더 큰 힘이 됩니다.</h2>
           <p className="mt-5 text-steam/85">협회비는 회원 권익보호를 위한 협회 운영의 가장 기본이 되는 경비입니다. {dues.currentYear}년에도 함께 힘을 모아 주세요.</p>
-          <dl className="mt-6 space-y-3 border-l-2 border-canary pl-5 text-[0.98rem]">
+          <dl className="mt-6 space-y-3 border-l-2 border-sky pl-5 text-[0.98rem]">
             <div>
               <dt className="font-mono text-[0.78rem] tracking-[0.1em] text-muted-dark">ZELLE</dt>
               <dd>
@@ -176,6 +175,46 @@ export default function HomePage() {
         </Chapter>
       </StoryScene>
 
+      {/* ---------- help desk ---------- */}
+      <section className="bg-paper-2" data-theme="light">
+        <div className="shell grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="kicker text-muted">Help desk · 도움받기</p>
+            <h2 className="mt-3 text-[2rem] font-bold sm:text-[2.6rem]" data-reveal>
+              이럴 때 협회를 찾으세요
+            </h2>
+            <p className="mt-5 max-w-[30rem] text-muted">티켓, 보일러, 보험, 직원 문제. 협회가 수십 년간 쌓은 경험과 한국어 자료를 상황별로 정리했습니다.</p>
+            <Photo media="story/wetclean-2024" sizes="(max-width: 1024px) 100vw, 460px" ratio="3 / 2" caption="2024년 웻크린 세미나. Evergreen Cleaners 현장에서" className="mt-8 max-lg:hidden" />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/help" className="btn btn-primary">
+                상황별 도움받기 <span className="arrow" aria-hidden="true">→</span>
+              </Link>
+              <a href={contact.phoneHref} className="btn btn-ghost">
+                전화 {contact.phoneDisplay}
+              </a>
+            </div>
+          </div>
+          <ol className="border-t-2 border-ink lg:col-span-6 lg:col-start-7">
+            {help.map((h, i) => (
+              <li key={h.id} className="border-b border-line" data-reveal style={{ ["--d" as string]: `${i * 40}ms` }}>
+                <Link href={`/help#${h.id}`} className="group flex items-center gap-4 py-4 sm:py-5">
+                  <span className="w-6 shrink-0 font-mono text-[0.85rem] text-blue">{i + 1}</span>
+                  <span className="flex-1 text-[1.08rem] font-semibold leading-snug sm:text-[1.15rem]">
+                    <span className="link-u">{h.q}</span>
+                  </span>
+                  <span aria-hidden="true" className="text-[1.2rem] transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+            <li className="pt-5">
+              <ArrowLink href="/resources">자료실에서 직접 찾아보기</ArrowLink>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       {/* ---------- latest ---------- */}
       <section className="bg-paper" data-theme="light">
         <div className="shell py-20 sm:py-28">
@@ -193,7 +232,7 @@ export default function HomePage() {
             <article className="group lg:col-span-7">
               <Link href={`/news/${lead.slug}`} className="block">
                 {lead.images[0] && <Photo image={lead.images[0]} alt={lead.title} sizes="(max-width: 1024px) 100vw, 680px" ratio="16 / 10" />}
-                <p className="mt-6 font-mono text-[0.85rem] text-coral-deep">{lead.eventDate && formatDate(lead.eventDate)}</p>
+                <p className="mt-6 font-mono text-[0.85rem] text-blue">{lead.eventDate && formatDate(lead.eventDate)}</p>
                 <h3 className="mt-2 text-[1.6rem] font-bold sm:text-[2rem]">
                   <span className="link-u">{lead.title}</span>
                 </h3>
@@ -230,47 +269,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---------- resources ---------- */}
-      <section className="bg-paper-2" data-theme="light">
-        <div className="shell grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="kicker text-muted">Resources</p>
-            <h2 className="mt-3 text-[2rem] font-bold sm:text-[2.6rem]" data-reveal>
-              현장에서 바로 쓰는 자료
-            </h2>
-            <p className="mt-5 max-w-[30rem] text-muted">규정과 라이센스, 노동법, 보일러 관리까지. 업소 운영에 필요한 내용을 한국어로 정리해 둡니다.</p>
-            <ul className="mt-8 grid grid-cols-2 gap-3">
-              {keyTopics.map((k) => (
-                <li key={k.label}>
-                  <Link href={k.href} className="flex h-full flex-col justify-between gap-3 border border-line bg-paper p-4 transition-colors hover:border-ink">
-                    <span className="font-semibold leading-snug">{k.label}</span>
-                    <span className="font-mono text-[0.75rem] text-muted">{k.note}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <Photo media="story/wetclean-2024" sizes="(max-width: 1024px) 100vw, 560px" ratio="3 / 2" caption="2024년 웻크린 세미나. Evergreen Cleaners 현장에서" />
-            <ul className="mt-8 divide-y divide-line border-y border-line">
-              {docs.map((d) => (
-                <li key={d.uid}>
-                  <Link href={`/resources#doc-${d.category}-${d.uid}`} className="group flex items-baseline justify-between gap-6 py-3.5">
-                    <span className="link-u">{d.title}</span>
-                    <span className="shrink-0 font-mono text-[0.78rem] text-muted">{formatDate(d.date)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ArrowLink href="/resources" className="mt-6">
-              자료실 전체 보기
-            </ArrowLink>
-          </div>
-        </div>
-      </section>
-
       {/* ---------- insurance program ---------- */}
-      <section className="bg-canary text-ink" data-theme="light">
+      <section className="bg-sky text-ink" data-theme="light">
         <div className="shell grid gap-8 py-16 sm:py-20 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <p className="kicker">Group insurance program</p>
@@ -285,7 +285,7 @@ export default function HomePage() {
               <a href={`${contact.emailHref}?subject=${encodeURIComponent("보험 공동가입 Policy 제출")}`} className="btn btn-ink">
                 Policy 보내기
               </a>
-              <Link href="/membership#insurance" className="btn btn-ghost btn-on-yellow">
+              <Link href="/membership#insurance" className="btn btn-ghost btn-on-sky">
                 자세히 보기
               </Link>
             </div>
@@ -307,7 +307,7 @@ export default function HomePage() {
                 <p className="text-muted">{president.business}</p>
               </div>
             </div>
-            <blockquote className="mt-8 border-l-2 border-coral pl-5 font-serif text-[1.25rem] leading-[1.7]">
+            <blockquote className="mt-8 border-l-2 border-blue pl-5 font-serif text-[1.25rem] leading-[1.7]">
               세탁 비지니스가 힘들고 어려움에 봉착했을 때 협회는 언제나 선봉장에 서서 회원들의 대변자가 되겠습니다.
             </blockquote>
             <ArrowLink href="/leadership" className="mt-6">
