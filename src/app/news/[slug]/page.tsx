@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import DocActions from "@/components/DocActions"
 import SplitWords from "@/components/SplitWords"
 import { ArrowLink, Photo, Tag } from "@/components/ui"
 import { excerpt, formatDate, getNews, news } from "@/data/content"
@@ -88,6 +89,7 @@ export default async function NewsPost({ params }: Props) {
                 ))}
               </div>
             )}
+            <DocActions className="mt-8" />
             <div className="mt-10 border-t border-ink pt-6">
               <p className="font-semibold">이 소식에 대해 궁금한 점이 있으신가요?</p>
               <p className="mt-2 text-muted">

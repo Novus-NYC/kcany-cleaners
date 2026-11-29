@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import Link from "next/link"
 import { NextSteps, PageIntro } from "@/components/ui"
+import DocActions from "@/components/DocActions"
 import ResourceFilter from "@/components/ResourceFilter"
-import { formatDate, resourceCategories, resources } from "@/data/content"
+import { formatDate, resourceCategories, resources, topics, topicsOf } from "@/data/content"
 import { contact } from "@/data/site"
 
 export const metadata: Metadata = {
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
 }
 
 export default function ResourcesPage() {
+  const chips = topics.map((t) => ({ key: t.key, label: t.label, count: resources.filter((r) => topicsOf(r).includes(t.key)).length })).filter((t) => t.count > 0)
   return (
     <>
       <PageIntro
@@ -21,7 +24,7 @@ export default function ResourcesPage() {
         aside={
           <nav aria-label="자료 분류" className="grid gap-px bg-line-dark">
             {resourceCategories.map((c) => (
-              <a key={c.key} href={`#${c.key}`} className="flex items-baseline justify-between bg-ink px-1 py-4 hover:text-canary">
+              <a key={c.key} href={`#${c.key}`} className="flex items-baseline justify-between bg-ink px-1 py-4 hover:text-sky">
                 <span className="font-serif text-[1.3rem] font-bold">{c.label}</span>
                 <span className="font-mono text-[0.8rem] text-muted-dark">{resources.filter((r) => r.category === c.key).length}건</span>
               </a>
@@ -32,7 +35,15 @@ export default function ResourcesPage() {
 
       <section className="bg-paper" data-theme="light">
         <div className="shell py-14 sm:py-20">
-          <ResourceFilter />
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border border-ink/20 bg-white p-5 no-print">
+            <p className="text-[1.05rem]">
+              <strong>어떤 상황인지 아시나요?</strong> 티켓, 보일러, 보험, 노동법 등 상황별로 정리한 안내부터 보세요.
+            </p>
+            <Link href="/help" className="btn btn-primary">
+              상황별 도움받기 <span className="arrow" aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <ResourceFilter topics={chips} />
           {resourceCategories.map((c) => (
             <section key={c.key} id={c.key} className="mt-14 first:mt-8" data-resource-group>
               <div className="grid gap-4 border-b border-ink pb-4 lg:grid-cols-12 lg:items-end">
@@ -45,11 +56,11 @@ export default function ResourcesPage() {
                 {resources
                   .filter((r) => r.category === c.key)
                   .map((r) => (
-                    <li key={r.uid} id={`doc-${r.category}-${r.uid}`} className="border-b border-line" data-resource={`${r.title} ${r.body.join(" ")}`.toLowerCase()}>
+                    <li key={r.uid} id={`doc-${r.category}-${r.uid}`} className="border-b border-line" data-resource={`${r.title} ${r.body.join(" ")}`.toLowerCase()} data-topics={topicsOf(r).join(" ")}>
                       <details className="group">
                         <summary className="flex cursor-pointer list-none items-baseline gap-4 py-4 [&::-webkit-details-marker]:hidden">
                           <span className="w-[6.5rem] shrink-0 font-mono text-[0.8rem] text-muted">{formatDate(r.date)}</span>
-                          <span className="flex-1 font-semibold leading-snug group-open:text-coral-deep">{r.title}</span>
+                          <span className="flex-1 font-semibold leading-snug group-open:text-blue">{r.title}</span>
                           <span aria-hidden="true" className="font-mono text-[1.1rem] transition-transform duration-300 group-open:rotate-45">
                             +
                           </span>
@@ -60,6 +71,7 @@ export default function ResourcesPage() {
                               <p key={k}>{line}</p>
                             ))}
                           </div>
+                          <DocActions target={`doc-${r.category}-${r.uid}`} anchor={`doc-${r.category}-${r.uid}`} className="mt-6" />
                           {r.images.length > 0 && (
                             <div className="mt-6 grid max-w-[44rem] gap-4 sm:grid-cols-2">
                               {r.images.map((im, k) => (
