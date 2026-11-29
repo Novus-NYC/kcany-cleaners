@@ -1,0 +1,212 @@
+{
+ "story/archive-seminar": {
+  "src": "/images/story/archive-seminar.jpg",
+  "w": 900,
+  "h": 1200,
+  "alt": "초창기 뉴욕한인 드라이크리너 협회 세미나. 협회 스크랩북에 보관된 사진"
+ },
+ "story/archive-picnic": {
+  "src": "/images/story/archive-picnic.jpg",
+  "w": 900,
+  "h": 1200,
+  "alt": "초창기 협회 야유회. 협회 스크랩북에 보관된 사진"
+ },
+ "story/archive-officers": {
+  "src": "/images/story/archive-officers.jpg",
+  "w": 900,
+  "h": 1200,
+  "alt": "초창기 협회 임원들의 기념 사진"
+ },
+ "story/archive-softball": {
+  "src": "/images/story/archive-softball.jpg",
+  "w": 900,
+  "h": 1200,
+  "alt": "협회 배너 아래 모인 초창기 회원들. 스크랩북 페이지"
+ },
+ "story/archive-presidents": {
+  "src": "/images/story/archive-presidents.jpg",
+  "w": 900,
+  "h": 1200,
+  "alt": "각 지역 협회장들을 소개한 옛 신문 스크랩"
+ },
+ "story/fishing-2018": {
+  "src": "/images/story/fishing-2018.jpg",
+  "w": 892,
+  "h": 563,
+  "alt": "2018년 협회장배 낚시대회, 쉽스헤드 베이에서 협회 배너를 든 회원들"
+ },
+ "story/press-2023": {
+  "src": "/images/story/press-2023.jpg",
+  "w": 1600,
+  "h": 1200,
+  "alt": "2023년 소상공인 지원법안 기자회견. 세탁소 앞에 모인 협회 임원과 정치인들"
+ },
+ "story/newyear-2025": {
+  "src": "/images/story/newyear-2025.jpg",
+  "w": 1800,
+  "h": 1350,
+  "alt": "2025년 세탁인 신년파티에 참석한 회원들"
+ },
+ "story/golf-2021": {
+  "src": "/images/story/golf-2021.jpg",
+  "w": 1200,
+  "h": 800,
+  "alt": "2021년 세탁협회 골프대회 단체 사진"
+ },
+ "story/cityhall-2024": {
+  "src": "/images/story/cityhall-2024.jpg",
+  "w": 600,
+  "h": 360,
+  "alt": "2024년 뉴욕시장과의 원탁회의에 참석한 협회 임원들"
+ },
+ "story/board-31": {
+  "src": "/images/story/board-31.jpg",
+  "w": 1440,
+  "h": 665,
+  "alt": "제31대 이사회 단체 사진"
+ },
+ "story/wetclean-2024": {
+  "src": "/images/story/wetclean-2024.jpg",
+  "w": 1800,
+  "h": 1350,
+  "alt": "2024년 웻크린 세미나. 세탁 공장 안에서 설명을 듣는 회원들"
+ },
+ "story/wetclean-group-2024": {
+  "src": "/images/story/wetclean-group-2024.jpg",
+  "w": 1800,
+  "h": 1350,
+  "alt": "2024년 웻크린 세미나 참석자 단체 사진"
+ },
+ "story/nycare-2024": {
+  "src": "/images/story/nycare-2024.jpg",
+  "w": 590,
+  "h": 442,
+  "alt": "2024년 NY Care 난민돕기 옷 전달식"
+ },
+ "story/nycare-clothes-2024": {
+  "src": "/images/story/nycare-clothes-2024.jpg",
+  "w": 493,
+  "h": 329,
+  "alt": "난민을 위해 모은 겨울옷 더미 앞의 협회 임원과 자원봉사자들"
+ },
+ "story/inauguration-2021": {
+  "src": "/images/story/inauguration-2021.jpg",
+  "w": 1024,
+  "h": 683,
+  "alt": "2021년 세탁인의 밤 및 제30대 회장 이취임식"
+ },
+ "story/inauguration-2019": {
+  "src": "/images/story/inauguration-2019.jpg",
+  "w": 600,
+  "h": 380,
+  "alt": "2019년 제29대 회장 취임식"
+ },
+ "story/sbs-2024": {
+  "src": "/images/story/sbs-2024.jpg",
+  "w": 1200,
+  "h": 900,
+  "alt": "2024년 시정부 간담회에 참석한 한인 소상공인들"
+ },
+ "story/seminar-2024": {
+  "src": "/images/story/seminar-2024.jpg",
+  "w": 1200,
+  "h": 900,
+  "alt": "2024년 2월 세미나에 참석한 회원들"
+ },
+ "story/labor-2025": {
+  "src": "/images/story/labor-2025.jpg",
+  "w": 1800,
+  "h": 1350,
+  "alt": "2025년 노동법 세미나"
+ },
+ "story/dinner-2024": {
+  "src": "/images/story/dinner-2024.jpg",
+  "w": 1200,
+  "h": 900,
+  "alt": "2024년 4월 세탁인 모임 단체 사진"
+ },
+ "story/party-2025-dance": {
+  "src": "/images/story/party-2025-dance.jpg",
+  "w": 1200,
+  "h": 800,
+  "alt": "2025년 신년파티에서 함께 춤추는 회원들"
+ },
+ "story/newyear-2026": {
+  "src": "/images/story/newyear-2026.jpg",
+  "w": 1800,
+  "h": 1350,
+  "alt": "2026년 신년모임에서 새 이사진이 임명장을 들고 선 모습"
+ },
+ "people/soonkyukim": {
+  "src": "/images/people/soonkyukim.jpg",
+  "w": 612,
+  "h": 612,
+  "alt": "김순규 회장"
+ },
+ "people/parkseungsoon": {
+  "src": "/images/people/parkseungsoon.jpg",
+  "w": 602,
+  "h": 602,
+  "alt": "박승순 수석부회장"
+ },
+ "people/soohyunlee": {
+  "src": "/images/people/soohyunlee.jpg",
+  "w": 328,
+  "h": 328,
+  "alt": "이수연 대내부회장"
+ },
+ "people/limkyungsik": {
+  "src": "/images/people/limkyungsik.jpg",
+  "w": 612,
+  "h": 612,
+  "alt": "임경식 대외부회장"
+ },
+ "people/parkdongbin": {
+  "src": "/images/people/parkdongbin.jpg",
+  "w": 600,
+  "h": 600,
+  "alt": "박동빈 대외부회장"
+ },
+ "people/ahnyoungsoo": {
+  "src": "/images/people/ahnyoungsoo.jpg",
+  "w": 800,
+  "h": 799,
+  "alt": "안영수 이사장"
+ },
+ "people/kimkwangsik": {
+  "src": "/images/people/kimkwangsik.jpg",
+  "w": 571,
+  "h": 571,
+  "alt": "김광식 이사"
+ },
+ "people/banjinil": {
+  "src": "/images/people/banjinil.jpg",
+  "w": 800,
+  "h": 799,
+  "alt": "반진일 이사"
+ },
+ "people/songdongshin": {
+  "src": "/images/people/songdongshin.jpg",
+  "w": 726,
+  "h": 729,
+  "alt": "송동신 이사"
+ },
+ "people/kwakkiyoung": {
+  "src": "/images/people/kwakkiyoung.jpg",
+  "w": 600,
+  "h": 600,
+  "alt": "곽기영 이사"
+ },
+ "people/sonmyungsik": {
+  "src": "/images/people/sonmyungsik.jpg",
+  "w": 800,
+  "h": 800,
+  "alt": "손명식 이사"
+ },
+ "people/parkjongyeon": {
+  "src": "/images/people/parkjongyeon.jpg",
+  "w": 800,
+  "h": 800,
+  "alt": "박종연 이사"
+ }
+}
