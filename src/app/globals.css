@@ -2,11 +2,315 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body {
-  padding: 0;
-  margin: 0;
+/*
+  KCANY palette: "pressed cotton and night steam"
+  primary   ink navy (#0f1b2d) + starched paper (#f4f0e6)
+  supplemental claim-tag coral (#d9512c) + ticket canary (#f2c230)
+*/
+:root {
+  --ink: #0f1b2d;
+  --ink-2: #172741;
+  --navy: #1e3a68;
+  --paper: #f4f0e6;
+  --paper-2: #e9e3d4;
+  --coral: #e0603c;
+  --coral-deep: #b8401f;
+  --canary: #f2c230;
+  --steam: #e8eef6;
+  --muted: #5b6474;
+  --muted-dark: #a9b4c6;
+  --line: rgba(15, 27, 45, 0.14);
+  --line-dark: rgba(232, 238, 246, 0.16);
+  --nav-h: 4.25rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
 }
 
-* {
-  box-sizing: border-box;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--nav-h) + 1rem);
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--canary); color: var(--ink); }
+  :focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  img { max-width: 100%; }
 }
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-10; }
+
+  .kicker {
+    @apply font-mono text-[0.8125rem] uppercase tracking-[0.14em];
+  }
+
+  /* Claim-ticket label, the site's recurring tag motif */
+  .tag {
+    @apply relative inline-flex items-center gap-2 font-mono text-[0.8125rem] tracking-[0.08em];
+    padding: 0.3rem 0.75rem 0.3rem 1.35rem;
+    background: var(--canary);
+    color: var(--ink);
+    clip-path: polygon(0.55rem 0, 100% 0, 100% 100%, 0.55rem 100%, 0 50%);
+  }
+  .tag::before {
+    content: "";
+    position: absolute;
+    left: 0.6rem;
+    top: 50%;
+    width: 0.32rem;
+    height: 0.32rem;
+    margin-top: -0.16rem;
+    border-radius: 999px;
+    background: var(--ink);
+    opacity: 0.85;
+  }
+  .tag--coral { background: var(--coral); color: #fff; }
+  .tag--coral::before { background: #fff; }
+  .tag--ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+
+  /*
+    Buttons answer like a steam press: a ticket-yellow band sweeps across from
+    the left and the label settles onto it. Same treatment on every button role;
+    touch gets it on press, keyboard on focus, reduced motion without the sweep.
+  */
+  .btn {
+    @apply relative inline-flex min-h-[3rem] items-center justify-center gap-2 overflow-hidden px-6 text-[1rem] font-semibold;
+    isolation: isolate;
+    transition: color 0.3s var(--ease), box-shadow 0.3s var(--ease), transform 0.2s var(--ease);
+    border-radius: 2px;
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--press, var(--canary));
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.5s var(--ease);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--coral-deep); color: #fff; }
+  .btn-light { background: var(--paper); color: var(--ink); }
+  .btn-ghost { box-shadow: inset 0 0 0 1.5px currentColor; }
+  /* on yellow sections the press band is ink */
+  .btn-ink { background: var(--ink); color: var(--paper); --press: var(--paper); }
+  .btn .arrow { display: inline-block; transition: transform 0.35s var(--ease); }
+
+  .btn:focus-visible, .btn:active { color: var(--ink); box-shadow: none; }
+  .btn:focus-visible::before, .btn:active::before { clip-path: inset(0 0 0 0); }
+  .btn:focus-visible .arrow { transform: translateX(4px); }
+  @media (hover: hover) {
+    .btn:hover { color: var(--ink); box-shadow: none; }
+    .btn:hover::before { clip-path: inset(0 0 0 0); }
+    .btn:hover .arrow { transform: translateX(4px); }
+    .btn-on-yellow:hover { color: var(--paper); }
+  }
+  .btn-on-yellow { --press: var(--ink); }
+  .btn-on-yellow:focus-visible, .btn-on-yellow:active { color: var(--paper); }
+
+  /* text-size control in the header */
+  .size-btn {
+    @apply inline-flex h-10 min-w-[2.5rem] items-center justify-center px-1 font-serif font-bold;
+    border-radius: 2px;
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+  }
+  .size-btn[aria-pressed="true"] { background: var(--canary); color: var(--ink); }
+  @media (hover: hover) { .size-btn:hover { box-shadow: inset 0 0 0 1.5px currentColor; } }
+
+  .link-u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease);
+  }
+  .link-u:hover, .link-u:focus-visible { background-size: 100% 1.5px; }
+
+  .rule { border-top: 1px solid var(--line); }
+  .rule-dark { border-top: 1px solid var(--line-dark); }
+
+  /* perforation line, like the tear edge of a claim ticket */
+  .perf {
+    height: 2px;
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1.4px);
+    background-size: 8px 2px;
+    background-repeat: repeat-x;
+    opacity: 0.35;
+  }
+
+  .prose-ko p + p { margin-top: 1.1em; }
+}
+
+/* ---------- Scroll reveals (JS adds .js on <html>; without JS everything is visible) ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal="fade"] { transform: none; }
+.js [data-reveal="mask"] {
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.9s var(--ease), opacity 0.5s var(--ease);
+}
+.js [data-reveal="press"] { transform: scaleX(0.96); transform-origin: left center; }
+.js [data-reveal].is-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .press-line, .split-w > span { animation: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; clip-path: none; }
+}
+
+/* ---------- Home story (scroll scene) ---------- */
+.story { position: relative; background: var(--ink); color: var(--steam); }
+.story-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 70% 40%, #1b2f52 0%, rgba(15, 27, 45, 0) 60%),
+    radial-gradient(90% 70% at 10% 90%, #13233d 0%, rgba(15, 27, 45, 0) 70%),
+    var(--ink);
+}
+/* the print: one large framed photograph beside the story copy */
+.story-frame {
+  position: absolute; left: 46vw; right: 4.5rem; top: calc(var(--nav-h) + 4vh); bottom: 6vh;
+  overflow: hidden; background: var(--ink-2); box-shadow: 0 0 0 1px var(--line-dark);
+}
+.story-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.6s var(--ease); }
+.scene-live .story-frame canvas { opacity: 1; }
+.story-cap {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: flex-end; gap: 1rem;
+  padding: 3rem 1.25rem 1rem; color: var(--steam);
+  background: linear-gradient(to bottom, rgba(15, 27, 45, 0), rgba(15, 27, 45, 0.82));
+}
+.story-cap .cap-year { white-space: nowrap; font-family: var(--font-serif), serif; font-weight: 900; font-size: 2.2rem; line-height: 1; color: var(--canary); }
+.story-cap .cap-text { padding-bottom: 0.2rem; font-size: 0.95rem; line-height: 1.4; }
+.story-cap > span { transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
+.story-cap:not(.is-in) > span { transition: none; opacity: 0; transform: translateY(8px); }
+.story-cap .cap-text { transition-delay: 60ms; }
+
+.story-chapters { position: relative; margin-top: -100vh; margin-top: -100lvh; z-index: 2; }
+.chapter { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--nav-h) + 2rem) 0 3rem; }
+
+/* still photographs used when there's no JS, no WebGL, or reduced motion */
+.story-static {
+  display: none; position: absolute; left: 46vw; right: 4.5rem; top: calc(var(--nav-h) + 4vh); bottom: 6vh; overflow: hidden;
+}
+.no-scene .story-static { display: block; }
+.no-scene .story-frame { display: none; }
+html:not(.js) .story-stage { position: relative; height: 0; }
+html:not(.js) .story-chapters { margin-top: 0; }
+html:not(.js) .story-static { display: block; }
+
+@media (max-width: 1023px) {
+  /* phones and tablets: the print owns the top band, copy scrolls up beneath it */
+  .story-frame, .story-static { left: 1.25rem; right: 1.25rem; top: calc(var(--nav-h) + 2.6rem); bottom: auto; height: 34svh; }
+  .chapter { display: block; padding: calc(var(--nav-h) + 2.6rem + 34svh + 1.25rem) 0 12svh; }
+  .story-cap { padding: 2rem 0.9rem 0.7rem; gap: 0.7rem; }
+  .story-cap .cap-year { font-size: 1.6rem; }
+  .story-cap .cap-text { font-size: 0.85rem; }
+}
+
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+html:not(.js) .nav-toggle { display: none; }
+
+/* ---------- Page entry: a press line sweeps under the header, the page settles in ---------- */
+.page-enter { animation: pageIn 0.55s var(--ease) both; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+.press-line {
+  position: fixed; left: 0; right: 0; top: var(--nav-h); height: 3px; z-index: 49;
+  background: var(--canary); transform-origin: left center; pointer-events: none;
+  animation: pressLine 0.9s var(--ease) both;
+}
+@keyframes pressLine {
+  0% { transform: scaleX(0); opacity: 1; }
+  60% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* ---------- Headlines: words rise out of a clipped line, one after another ---------- */
+.split-w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.split-w > span { display: inline-block; animation: wordUp 0.75s var(--ease) both; animation-delay: calc(var(--wi) * 55ms + 120ms); }
+@keyframes wordUp { from { transform: translateY(108%); } to { transform: none; } }
+
+/* ---------- Story chapter rail ---------- */
+.story-rail {
+  position: fixed; right: 1.1rem; top: 50%; z-index: 40;
+  transform: translateY(-50%); transition: opacity 0.4s var(--ease), visibility 0.4s;
+}
+.story-rail[data-hidden="true"] { opacity: 0; visibility: hidden; }
+.story-rail ol { position: relative; display: flex; flex-direction: column; gap: 0.25rem; }
+.story-rail ol::before, .story-rail ol::after {
+  content: ""; position: absolute; right: 0.95rem; top: 1.2rem; bottom: 1.2rem; width: 2px; background: var(--line-dark);
+}
+.story-rail ol::after { background: var(--canary); transform-origin: top; transform: scaleY(var(--p, 0)); }
+.story-rail a {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem;
+  min-height: 2.4rem; padding-right: 0.45rem; color: var(--muted-dark); font-family: var(--font-mono), monospace;
+  font-size: 0.8rem; letter-spacing: 0.08em;
+}
+.story-rail a .dot {
+  width: 1rem; height: 1rem; border-radius: 999px; background: var(--ink); box-shadow: inset 0 0 0 2px var(--muted-dark);
+  transition: box-shadow 0.3s var(--ease), background-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.story-rail a[aria-current="step"] { color: var(--steam); }
+.story-rail a[aria-current="step"] .dot { background: var(--canary); box-shadow: none; transform: scale(1.15); }
+.story-rail .label { transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
+@media (hover: hover) { .story-rail a:hover { color: var(--steam); } .story-rail a:hover .dot { box-shadow: inset 0 0 0 2px var(--canary); } }
+/* the gutter beside the print only fits dots; names are in the tooltip and for screen readers */
+.story-rail .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 1023px) { .story-rail { display: none; } }
+
+/* phone: a slim progress bar under the header, with the chapter name */
+.story-bar { display: none; }
+@media (max-width: 1023px) {
+  .story-bar {
+    display: flex; position: fixed; left: 0; right: 0; top: var(--nav-h); z-index: 40; align-items: center; gap: 0.6rem;
+    padding: 0.35rem 1.25rem; background: rgba(15, 27, 45, 0.92); color: var(--steam);
+    font-family: var(--font-mono), monospace; font-size: 0.78rem; letter-spacing: 0.06em;
+    transition: opacity 0.4s var(--ease), visibility 0.4s;
+  }
+  .story-bar[data-hidden="true"] { opacity: 0; visibility: hidden; }
+  .story-bar .track { flex: 1; height: 2px; background: var(--line-dark); }
+  .story-bar .fill { height: 100%; background: var(--canary); transform-origin: left; transform: scaleX(var(--p, 0)); }
+}
+
+/* ---------- Footer wordmark ---------- */
+.footer-mark { font-size: min(11.4vw, 9.6rem); line-height: 0.95; letter-spacing: -0.035em; white-space: nowrap; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* enlarged text: the header trades the link row for the big menu button */
+html[data-text="lg"] .desk-nav, html[data-text="xl"] .desk-nav { display: none; }
+html.js[data-text="lg"] .nav-toggle, html.js[data-text="xl"] .nav-toggle { display: flex; }
