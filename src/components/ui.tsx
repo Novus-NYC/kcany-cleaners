@@ -4,8 +4,8 @@ import type { ReactNode } from "react"
 import { img as getImg, type Img } from "@/data/content"
 import SplitWords from "./SplitWords"
 
-export function Tag({ children, tone = "canary", className = "" }: { children: ReactNode; tone?: "canary" | "coral" | "ghost"; className?: string }) {
-  const t = tone === "coral" ? "tag--coral" : tone === "ghost" ? "tag--ghost" : ""
+export function Tag({ children, tone = "sky", className = "" }: { children: ReactNode; tone?: "sky" | "blue" | "ghost"; className?: string }) {
+  const t = tone === "blue" ? "tag--blue" : tone === "ghost" ? "tag--ghost" : ""
   return <span className={`tag ${t} ${className}`}>{children}</span>
 }
 

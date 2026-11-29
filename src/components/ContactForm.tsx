@@ -38,7 +38,7 @@ export default function ContactForm() {
   const field = "mt-1.5 w-full border border-ink/40 bg-white px-4 py-3 text-[1rem] focus:border-ink"
   const err = (k: keyof Errors) =>
     errors[k] ? (
-      <p id={`cf-${k}-err`} className="mt-1.5 text-[0.9rem] text-coral-deep">
+      <p id={`cf-${k}-err`} className="mt-1.5 text-[0.9rem] text-blue">
         {errors[k]}
       </p>
     ) : null
@@ -47,7 +47,7 @@ export default function ContactForm() {
     <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5">
       <div>
         <label htmlFor="cf-name" className="font-semibold">
-          성함 <span className="text-coral-deep">*</span>
+          성함 <span className="text-blue">*</span>
         </label>
         <input id="cf-name" name="name" autoComplete="name" required aria-invalid={!!errors.name} aria-describedby={errors.name ? "cf-name-err" : undefined} className={field} />
         {err("name")}
@@ -55,7 +55,7 @@ export default function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-phone" className="font-semibold">
-            전화번호 <span className="text-coral-deep">*</span>
+            전화번호 <span className="text-blue">*</span>
           </label>
           <input id="cf-phone" name="phone" type="tel" autoComplete="tel" required aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "cf-phone-err" : undefined} className={field} />
           {err("phone")}
@@ -79,13 +79,13 @@ export default function ContactForm() {
       </div>
       <div>
         <label htmlFor="cf-message" className="font-semibold">
-          문의 내용 <span className="text-coral-deep">*</span>
+          문의 내용 <span className="text-blue">*</span>
         </label>
         <textarea id="cf-message" name="message" rows={5} required aria-invalid={!!errors.message} aria-describedby={errors.message ? "cf-message-err" : undefined} className={field} />
         {err("message")}
       </div>
       <p className="text-[0.85rem] text-muted">
-        <span className="text-coral-deep">*</span> 표시는 필수 항목입니다.
+        <span className="text-blue">*</span> 표시는 필수 항목입니다.
       </p>
       <button type="submit" className="btn btn-primary w-full sm:w-auto">
         이메일 앱에서 보내기 <span className="arrow" aria-hidden="true">→</span>

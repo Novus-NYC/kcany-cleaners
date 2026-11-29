@@ -41,7 +41,7 @@ export default function NewsPage() {
                 {byYear[y].map((p) => (
                   <li key={p.slug} className="border-b border-line" data-reveal>
                     <Link href={`/news/${p.slug}`} className="group grid gap-5 py-7 sm:grid-cols-[9rem_1fr_12rem] sm:items-start">
-                      <span className="font-mono text-[0.9rem] text-coral-deep">{p.eventDate ? formatDate(p.eventDate) : formatDate(p.published)}</span>
+                      <span className="font-mono text-[0.9rem] text-blue">{p.eventDate ? formatDate(p.eventDate) : formatDate(p.published)}</span>
                       <span>
                         <span className="block font-serif text-[1.45rem] font-bold leading-snug">
                           <span className="link-u">{p.title}</span>

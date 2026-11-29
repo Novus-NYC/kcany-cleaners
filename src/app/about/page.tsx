@@ -35,7 +35,7 @@ export default function AboutPage() {
               1978년에 창립된 뉴욕한인세탁협회는 뉴욕에서 가장 오래되고 유서 깊은 협회 중 하나입니다. 1980~90년대까지 세탁업은 한인 비지니스 중 가장 인기 있는 업종 가운데 하나였고, 많은 분들이 세탁업에 뛰어들어 뉴욕시 전체 점유율을 {org.shareLabel}까지 끌어올리는 급성장을 이루어 냈습니다.
             </p>
             <p data-reveal>그 점유율은 지금까지 이어지고 있으며, 한인 사회에서도 여전히 큰 영향력을 갖고 있습니다. 현재 {org.ownersLabel} 한인 오너들이 뉴욕시 일원에서 비지니스를 하며 카카오톡 같은 SNS로 정보를 나누고 어려움을 함께 풀어갑니다.</p>
-            <p data-reveal className="border-l-2 border-coral pl-5 font-serif text-[1.3rem] leading-[1.7]">
+            <p data-reveal className="border-l-2 border-blue pl-5 font-serif text-[1.3rem] leading-[1.7]">
               세탁 비지니스가 힘들고 어려움에 봉착했을 때 협회는 언제나 선봉장에 서서 회원들의 대변자가 되겠습니다. 언제나 열린 마음으로 회원들의 권익을 위해 봉사하겠습니다.
             </p>
           </div>
@@ -54,7 +54,7 @@ export default function AboutPage() {
             {pillars.map((p, i) => (
               <li key={p.key} className="grid gap-4 border-b border-line py-8 md:grid-cols-12 md:gap-8" data-reveal style={{ ["--d" as string]: `${i * 60}ms` }}>
                 <div className="flex items-baseline gap-4 md:col-span-4">
-                  <span className="font-mono text-[0.85rem] text-coral-deep">{i + 1}</span>
+                  <span className="font-mono text-[0.85rem] text-blue">{i + 1}</span>
                   <div>
                     <h3 className="text-[1.9rem] font-black">{p.title}</h3>
                     <p className="font-mono text-[0.78rem] uppercase tracking-[0.14em] text-muted">{p.en}</p>
@@ -100,7 +100,7 @@ export default function AboutPage() {
           {together.map((t, i) => (
             <div key={t.title} data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>
               <div className="perf text-steam" aria-hidden="true" />
-              <h3 className="mt-6 text-[1.6rem] font-bold text-canary">{t.title}</h3>
+              <h3 className="mt-6 text-[1.6rem] font-bold text-sky">{t.title}</h3>
               <p className="mt-4 text-steam/80">{t.body}</p>
             </div>
           ))}

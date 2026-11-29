@@ -48,8 +48,8 @@ vec2 cover(vec2 uv, vec2 img, float zoom, vec2 focus){
 
 vec3 tone(vec3 c, float amount){
   float l = dot(c, vec3(0.299, 0.587, 0.114));
-  vec3 ink = vec3(0.07, 0.11, 0.19);
-  vec3 paper = vec3(0.97, 0.92, 0.82);
+  vec3 ink = vec3(0.02, 0.12, 0.30);
+  vec3 paper = vec3(0.93, 0.96, 0.99);
   vec3 duo = mix(ink, paper, smoothstep(0.04, 0.96, l));
   return mix(c, duo, amount);
 }
@@ -79,7 +79,7 @@ void main(){
   float behind = clamp(-d / 0.16, 0.0, 1.0);
   float steam = behind * (1.0 - behind) * 4.0 * active;
   float n = noise(vec2(vUv.x * 9.0, vUv.y * 5.0 - uTime * 0.9)) * noise(vec2(vUv.x * 21.0 + 3.0, vUv.y * 11.0 - uTime * 1.6));
-  col += vec3(1.0, 0.9, 0.68) * glow * 0.7;
+  col += vec3(0.72, 0.88, 1.0) * glow * 0.7;
   col = mix(col, vec3(0.94, 0.95, 0.97), steam * n * 0.35 * uMotion);
 
   // print finish: soft vignette and a fine, slowly moving grain

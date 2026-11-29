@@ -27,7 +27,7 @@ export default function LeadershipPage() {
                 <div className="max-w-[20rem]">
                   <Portrait src={m.photo} alt={`${m.role} ${m.name}`} name={m.name} size={420} />
                 </div>
-                <p className="mt-5 font-mono text-[0.82rem] tracking-[0.08em] text-coral-deep">{m.role}</p>
+                <p className="mt-5 font-mono text-[0.82rem] tracking-[0.08em] text-blue">{m.role}</p>
                 <h2 className="mt-1 text-[2rem] font-black">{m.name}</h2>
                 <p className="text-muted">{m.business}</p>
               </li>

@@ -73,7 +73,7 @@ function EventRow({ e, highlight }: { e: (typeof events)[number]; highlight?: bo
   const d = dateParts(e.date)
   const inner = (
     <>
-      <span className={`flex w-[5.5rem] shrink-0 flex-col items-center justify-center py-2 ${highlight ? "bg-coral-deep text-white" : "bg-paper-2"}`}>
+      <span className={`flex w-[5.5rem] shrink-0 flex-col items-center justify-center py-2 ${highlight ? "bg-blue text-white" : "bg-paper-2"}`}>
         <span className="font-mono text-[0.72rem] tracking-[0.1em]">{d.y}</span>
         <span className="font-serif text-[1.6rem] font-black leading-none">
           {d.m}.{d.d}
@@ -87,7 +87,7 @@ function EventRow({ e, highlight }: { e: (typeof events)[number]; highlight?: bo
         </span>
       </span>
       {e.news && (
-        <span className="hidden font-mono text-[0.8rem] text-coral-deep sm:block" aria-hidden="true">
+        <span className="hidden font-mono text-[0.8rem] text-blue sm:block" aria-hidden="true">
           후기 →
         </span>
       )}

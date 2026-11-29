@@ -4,7 +4,7 @@ import { Fragment } from "react"
  * Splits a headline into words that rise out of a clipped line, in order.
  * Text stays real text; "\n" starts a new line. `accentLine` colours one line.
  */
-export default function SplitWords({ text, accentLine, accentClass = "text-canary" }: { text: string; accentLine?: number; accentClass?: string }) {
+export default function SplitWords({ text, accentLine, accentClass = "text-sky" }: { text: string; accentLine?: number; accentClass?: string }) {
   let wi = 0
   const lines = text.split("\n")
   return (

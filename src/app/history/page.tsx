@@ -37,7 +37,7 @@ export default function HistoryPage() {
                 {y.entries.map((e) => (
                   <li key={e.date + e.title} className={`grid gap-4 ${e.image ? "md:grid-cols-[1fr_15rem]" : ""}`} data-reveal>
                     <div className="grid grid-cols-[4.5rem_1fr] gap-4">
-                      <span className="pt-1 font-mono text-[0.85rem] text-coral-deep">{e.date}</span>
+                      <span className="pt-1 font-mono text-[0.85rem] text-blue">{e.date}</span>
                       <div>
                         <h3 className="font-sans text-[1.2rem] font-semibold leading-snug">{e.title}</h3>
                         {e.body && <p className="mt-1.5 text-muted">{e.body}</p>}
