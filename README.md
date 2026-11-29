@@ -17,6 +17,8 @@ Official website for KCANY (founded 1978), the trade association for Korean-owne
 | Self-hosted media | `public/images/`, `public/brand/`, `public/scene/` |
 | Scroll scene renderer / React wrapper | `src/components/story/pressScene.ts`, `StoryScene.tsx` |
 | Slides (photo, year, caption, archive tone) | top of `src/app/page.tsx` |
+| 도움받기 help desk entries and the English summary | `help` and `english` in `src/data/site.ts` |
+| Resource topic chips | `topics` in `src/data/content.ts` |
 
 ## Scroll story
 
