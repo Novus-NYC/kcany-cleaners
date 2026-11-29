@@ -1,62 +1,34 @@
-# Purpose
-This repository is the base template that should be used for all future businesses, including basic files such as navbar, footer, and other configs.
+# 뉴욕한인세탁협회 · The Korean Cleaners Association of New York
 
-# Business Name
+Official website for KCANY (founded 1978), the trade association for Korean-owned dry cleaners in the New York City area. Korean-first, built on the Novus template.
 
-Replace this README with business-specific details.
+## Stack
 
----
+- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 3
+- Fonts self-hosted through `next/font`: Noto Serif KR, IBM Plex Sans KR, IBM Plex Mono
+- Home scroll story: raw WebGL (no 3D library), `src/components/story/`
 
-## 🚀 Overview
+## Where things live
 
-Short description of the business and what this website is for.
+| What | File |
+| --- | --- |
+| Every business fact (contact, dues, board, presidents, partners, events, timeline) | `src/data/site.ts` |
+| Long-form archive (news posts, resources, galleries) and typo fixes | `src/data/content.ts` + `src/data/generated/*.json` |
+| Self-hosted media | `public/images/`, `public/brand/`, `public/scene/` |
+| Scroll scene renderer / React wrapper | `src/components/story/pressScene.ts`, `StoryScene.tsx` |
+| Slides (photo, year, caption, archive tone) | top of `src/app/page.tsx` |
 
-Example:
-"This website serves as the official online presence for [Business Name], showcasing services, contact information, and brand identity."
+## Scroll story
 
----
+Six chapters, one framed photograph from the association's own archive per chapter (2025 신년파티 → scrapbook seminar → 2023 press conference → 2021 golf → 2024 city meeting → 2026 new board). On each chapter change a raw-WebGL "steam press" sweeps the next print in from the left: a warm press line, heat shimmer ahead of it, a little steam behind. Prints drift slowly with scroll; the archive photo is duotoned; a year/caption tag follows the photo. Scroll picks the chapter, every change is one ~1s press straight to the destination, and fast flicks wait for the scroll to settle. The first print is real HTML (`next/image`, priority) for a fast first paint. Reduced motion, no JS or no WebGL: each chapter shows its still photograph.
 
-## 🛠 Tech Stack
+Dev-only QA flags (ignored in production): `/?reduced-motion`, `/?no-webgl`. In the console, `__kcanyScene.stats()` reports frame times.
 
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS
-- Hosted on Vercel
-
----
-
-## 📂 Project Structure
-
-- `src/app` → App Router (homepage, layout, globals)
-- `src/app/pages` → Site pages (About, Contact, etc.)
-- `src/lib/components` → Shared UI components (Navbar/Footer)
-- `public` → Static assets
-
----
-
-## 🧑‍💻 Development
-
-Install dependencies:
+## Development
 
 ```bash
 npm install
-npm install --save-dev @types/react
+npm run dev        # http://localhost:3000
+npm run typecheck
+npm run build
 ```
-
-Run locally:
-
-```bash
-npm run dev
-```
-
----
-
-## ✏️ Customization Checklist
-
-- [ ] Replace Business Name in navbar + footer
-- [ ] Update metadata in `src/app/layout.tsx`
-- [ ] Replace homepage content (`src/app/page.tsx`)
-- [ ] Update About + Contact pages (`src/app/pages/*`)
-- [ ] Replace favicon + assets in `public/`
-- [ ] Update SEO metadata
-- [ ] (Optional) Update Novus credit link text / URL in the footer
