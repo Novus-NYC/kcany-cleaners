@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: p.title,
     description: excerpt(p, 150),
+    alternates: { canonical: `/news/${slug}` },
     openGraph: p.images[0] ? { images: [{ url: p.images[0].src, width: p.images[0].w, height: p.images[0].h }] } : undefined,
   }
 }
@@ -55,13 +56,13 @@ export default async function NewsPost({ params }: Props) {
               <dl className="mt-8 grid gap-4 border-t border-line-dark pt-6 sm:grid-cols-2">
                 {p.meta.when && (
                   <div>
-                    <dt className="font-mono text-[0.78rem] tracking-[0.12em] text-muted-dark">일시</dt>
+                    <dt className="font-mono text-[0.8125rem] tracking-[0.12em] text-muted-dark">일시</dt>
                     <dd className="mt-1">{p.meta.when}</dd>
                   </div>
                 )}
                 {p.meta.where && (
                   <div>
-                    <dt className="font-mono text-[0.78rem] tracking-[0.12em] text-muted-dark">장소</dt>
+                    <dt className="font-mono text-[0.8125rem] tracking-[0.12em] text-muted-dark">장소</dt>
                     <dd className="mt-1">{p.meta.where}</dd>
                   </div>
                 )}

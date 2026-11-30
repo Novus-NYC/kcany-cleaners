@@ -241,7 +241,8 @@ export default function StoryScene({ children, label, chapters, slides }: { chil
       // each print drifts slowly closer as its chapter is read (scroll-linked)
       for (let i = 0; i < N; i++) {
         const local = Math.min(1, Math.max(0, (raw - i + 0.6) / 1.4))
-        const z = 1.03 + 0.06 * local
+        // plus a slow breath (about 0.5%) so the print never freezes while someone reads
+        const z = 1.03 + 0.06 * local + 0.005 * Math.sin(time * 0.4 + i)
         zoom[i] += (z - zoom[i]) * (1 - Math.exp(-dt * 4))
       }
       const b = pressing ? shapeB : shapeA
@@ -274,6 +275,8 @@ export default function StoryScene({ children, label, chapters, slides }: { chil
     const init = () => {
       if (disposed) return
       if (reduce) return fail()
+      // phones get inline prints with a CSS press instead of the WebGL scene (see globals.css)
+      if (window.matchMedia("(max-width: 1023px)").matches) return fail()
       const gl = qa?.has("no-webgl") ? null : PressScene.create(canvas)
       if (gl) {
         try {

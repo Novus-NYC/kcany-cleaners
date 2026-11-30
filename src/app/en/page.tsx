@@ -7,8 +7,8 @@ import { board, contact, english, org } from "@/data/site"
 
 export const metadata: Metadata = {
   title: "About KCANY (English)",
-  description: english.lede,
-  alternates: { languages: { ko: "/about", en: "/en" } },
+  description: "The Korean Cleaners Association of New York (KCANY), founded 1978, represents about 1,000 Korean-owned dry cleaners across New York City.",
+  alternates: { canonical: "/en", languages: { ko: "/about", en: "/en" } },
 }
 
 export default function EnglishPage() {
@@ -48,7 +48,7 @@ export default function EnglishPage() {
           <dl className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {english.facts.map((f) => (
               <div key={f.k} className="bg-paper p-6">
-                <dt className="font-mono text-[0.78rem] uppercase tracking-[0.1em] text-muted">{f.k}</dt>
+                <dt className="font-mono text-[0.8125rem] uppercase tracking-[0.1em] text-muted">{f.k}</dt>
                 <dd className="mt-2 font-serif text-[1.5rem] font-bold leading-snug">{f.v}</dd>
               </div>
             ))}
@@ -112,7 +112,7 @@ export default function EnglishPage() {
                   </a>
                 </li>
                 <li>
-                  <a href={contact.mapsHref} target="_blank" rel="noreferrer" className="link-u">
+                  <a href={contact.mapsHref} target="_blank" rel="noopener noreferrer" className="link-u">
                     {contact.addressLine}
                   </a>
                 </li>

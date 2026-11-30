@@ -43,6 +43,8 @@ const fixes: [RegExp, string][] = [
   [/신년 파티 안$/g, "신년 파티 안내"],
   [/세미나 였/g, "세미나였"],
   [/[—–]/g, ", "],
+  [/우리에게 해당되는 사항은 --> \(Miscellaneous Industries Minimum Wage Poster \(LS207\) 입니다\./g, "세탁소에 해당하는 포스터는 Miscellaneous Industries Minimum Wage Poster (LS207)입니다."],
+  [/^(\d{4})도 /g, "$1년도 "],
 ]
 const fix = (s: string) => fixes.reduce((acc, [re, to]) => acc.replace(re, to), s)
 

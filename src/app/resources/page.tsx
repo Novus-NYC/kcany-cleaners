@@ -8,6 +8,7 @@ import { formatDate, resourceCategories, resources, topics, topicsOf } from "@/d
 import { contact } from "@/data/site"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/resources" },
   title: "자료실",
   description: "Right to Know, DEP CATS, 보일러 관리, 최저임금, 노동법, 웻크린 가이드. 뉴욕 세탁업소 운영에 필요한 자료를 한국어로 정리했습니다.",
 }
@@ -19,17 +20,24 @@ export default function ResourcesPage() {
       <PageIntro
         kicker="Resources · 자료실"
         crumb="자료실"
-        title="알아야 지킬 수 있습니다."
+        title={"알아야 지킬 수\n있습니다."}
         lede="정부 규정은 자주 바뀌고, 안내는 대부분 영어입니다. 협회가 회원들을 위해 꼭 필요한 내용을 한국어로 풀어 정리했습니다."
         aside={
-          <nav aria-label="자료 분류" className="grid gap-px bg-line-dark">
+          <div className="hangtag !max-w-[22rem] !pb-4 lg:ml-auto">
+          <p className="text-center font-mono text-[0.85rem] tracking-[0.1em] text-muted">자료 {resources.length}건 · 분류별 보기</p>
+          <div className="perf my-3 text-ink" aria-hidden="true" />
+          <nav aria-label="자료 분류" className="grid divide-y divide-line">
             {resourceCategories.map((c) => (
-              <a key={c.key} href={`#${c.key}`} className="flex items-baseline justify-between bg-ink px-1 py-4 hover:text-sky">
-                <span className="font-serif text-[1.3rem] font-bold">{c.label}</span>
-                <span className="font-mono text-[0.8rem] text-muted-dark">{resources.filter((r) => r.category === c.key).length}건</span>
+              <a key={c.key} href={`#${c.key}`} className="group flex items-baseline justify-between px-1 py-3">
+                <span className="font-serif text-[1.3rem] font-bold">
+                  <span className="link-u">{c.label}</span>
+                  <span aria-hidden="true" className="ml-2 inline-block text-blue transition-transform duration-300 group-hover:translate-y-1">↓</span>
+                </span>
+                <span className="font-mono text-[0.85rem] text-muted">{resources.filter((r) => r.category === c.key).length}건</span>
               </a>
             ))}
           </nav>
+          </div>
         }
       />
 
@@ -75,7 +83,7 @@ export default function ResourcesPage() {
                           {r.images.length > 0 && (
                             <div className="mt-6 grid max-w-[44rem] gap-4 sm:grid-cols-2">
                               {r.images.map((im, k) => (
-                                <a key={im.src} href={im.src} target="_blank" rel="noreferrer" className="block border border-line bg-white">
+                                <a key={im.src} href={im.src} target="_blank" rel="noopener noreferrer" className="block border border-line bg-white">
                                   <Image src={im.src} alt={`${r.title} 자료 이미지 ${k + 1}`} width={im.w} height={im.h} sizes="(max-width: 640px) 100vw, 350px" className="h-auto w-full" />
                                 </a>
                               ))}

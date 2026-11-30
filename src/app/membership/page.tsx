@@ -3,6 +3,7 @@ import { NextSteps, PageIntro, Photo, Tag } from "@/components/ui"
 import { contact, dues, insuranceProgram } from "@/data/site"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/membership" },
   title: "회원 가입 · 협회비",
   description: "2027년 뉴욕한인세탁협회 협회비 납부 안내. Zelle 또는 체크로 KCANY Foundation Inc.에 납부하실 수 있습니다. 가게보험, 종업원 상해보험 공동가입도 안내합니다.",
 }
@@ -13,7 +14,7 @@ export default function MembershipPage() {
       <PageIntro
         kicker={`Membership · ${dues.currentYear}`}
         crumb="회원 가입 · 협회비"
-        title={dues.headline}
+        title={`${dues.currentYear}년 협회비\n납부 안내`}
         lede={`협회비는 회원들의 권익보호를 위한 협회 운영에 가장 기본이 되는 경비입니다. 회원 여러분의 적극적인 참여로 ${dues.currentYear}년에도 함께 힘을 모아 더 나은 한 해를 만들어 갑시다.`}
         aside={
           /* claim-ticket styled payment card */
@@ -24,19 +25,19 @@ export default function MembershipPage() {
             </div>
             <dl className="space-y-5 p-6">
               <div>
-                <dt className="font-mono text-[0.75rem] tracking-[0.14em] text-muted">ZELLE로 보내실 곳</dt>
+                <dt className="font-mono text-[0.8125rem] tracking-[0.14em] text-muted">ZELLE로 보내실 곳</dt>
                 <dd className="mt-1 font-serif text-[1.6rem] font-bold">{dues.zelleTo}</dd>
                 <dd className="text-muted">{dues.payee}</dd>
               </div>
               <div className="perf text-ink" aria-hidden="true" />
               <div>
-                <dt className="font-mono text-[0.75rem] tracking-[0.14em] text-muted">체크 보내실 곳</dt>
+                <dt className="font-mono text-[0.8125rem] tracking-[0.14em] text-muted">체크 보내실 곳</dt>
                 <dd className="mt-1 font-semibold">{dues.payee}</dd>
                 <dd className="text-muted">{dues.checkAddress}</dd>
               </div>
               {dues.amount && (
                 <div>
-                  <dt className="font-mono text-[0.75rem] tracking-[0.14em] text-muted">협회비</dt>
+                  <dt className="font-mono text-[0.8125rem] tracking-[0.14em] text-muted">협회비</dt>
                   <dd className="mt-1 font-semibold">{dues.amount}</dd>
                 </div>
               )}

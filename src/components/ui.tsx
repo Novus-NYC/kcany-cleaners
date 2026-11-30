@@ -30,8 +30,10 @@ export function Photo({
   className = "",
   ratio,
   priority,
-  reveal = "mask",
+  reveal = "print",
   objectPosition,
+  tag,
+  mount,
 }: {
   media?: string
   image?: Img
@@ -41,17 +43,22 @@ export function Photo({
   className?: string
   ratio?: string
   priority?: boolean
-  reveal?: "mask" | "fade" | "none"
+  reveal?: "print" | "fade" | "none"
   objectPosition?: string
+  /** claim tag pinned to the print's lower-left corner */
+  tag?: ReactNode
+  /** "tape": an archive print held in the scrapbook by two strips of tape */
+  mount?: "tape"
 }) {
   const m = media ? getImg(media) : image!
   const a = alt ?? (m as Img & { alt?: string }).alt ?? ""
   return (
     <figure className={className}>
+      <div className={`relative ${mount === "tape" ? "taped" : ""}`}>
       <div
-        className="relative overflow-hidden bg-ink-2"
+        className={`press-zoom relative overflow-hidden bg-ink-2 ${reveal === "print" ? `press-print ${priority ? "press-now" : ""}` : ""}`}
         style={{ aspectRatio: ratio ?? `${m.w} / ${m.h}` }}
-        data-reveal={reveal === "none" ? undefined : reveal}
+        data-reveal={reveal === "none" || (reveal === "print" && priority) ? undefined : reveal}
       >
         <Image
           src={m.src}
@@ -63,6 +70,8 @@ export function Photo({
           className="object-cover"
           style={objectPosition ? { objectPosition } : undefined}
         />
+      </div>
+      {tag && <span className="print-tag">{tag}</span>}
       </div>
       {caption && (
         <figcaption className="mt-3 flex items-start gap-3 text-[0.875rem] leading-snug opacity-80">
@@ -81,6 +90,8 @@ export function PageIntro({
   lede,
   aside,
   crumb,
+  print,
+  printBleed,
 }: {
   kicker: string
   /** plain text; "\n" starts a new line */
@@ -88,30 +99,39 @@ export function PageIntro({
   lede?: ReactNode
   aside?: ReactNode
   crumb?: string
+  /** a wide print that hangs half in the navy band and half on the page below */
+  print?: ReactNode
+  /** run the print edge to edge instead of inside the container */
+  printBleed?: boolean
 }) {
   return (
     <section className="relative bg-ink pt-nav text-steam" data-theme="dark">
       <div className="shell grid gap-10 pb-14 pt-12 sm:pb-20 sm:pt-16 lg:grid-cols-12 lg:items-end">
         <div className={aside ? "lg:col-span-7" : "lg:col-span-10"}>
           <nav aria-label="현재 위치" className="mb-6 font-mono text-[0.8rem] tracking-[0.1em] text-muted-dark">
-            <Link href="/" className="link-u">
-              HOME
+            <Link href="/" className="-my-2 inline-block py-2">
+              <span className="link-u">HOME</span>
             </Link>
             <span aria-hidden="true"> / </span>
             <span>{crumb ?? kicker}</span>
           </nav>
           <Tag>{kicker}</Tag>
-          <h1 className="mt-6 text-[2.35rem] font-black leading-[1.15] sm:text-[3.4rem] lg:text-[4rem]">
-            <SplitWords text={title} />
+          <h1 className="mt-6 text-[clamp(1.75rem,8.2vw,2.35rem)] font-black leading-[1.15] sm:text-[3.1rem] lg:text-[4rem]">
+            <SplitWords text={title} lock />
           </h1>
           {lede && (
-            <p className="mt-6 max-w-[38rem] text-[1.1rem] leading-[1.8] text-steam/80 sm:text-[1.2rem]" data-reveal style={{ ["--d" as string]: "120ms" }}>
+            <p className="mt-6 max-w-[38rem] text-[1.1rem] leading-[1.8] text-steam/80 sm:text-[1.2rem] intro-rise">
               {lede}
             </p>
           )}
         </div>
         {aside && <div className="lg:col-span-5">{aside}</div>}
       </div>
+      {print && (
+        <div className="intro-print relative">
+          {printBleed ? print : <div className="shell relative">{print}</div>}
+        </div>
+      )}
     </section>
   )
 }
@@ -151,8 +171,9 @@ export function Portrait({ src, alt, name, size = 96 }: { src?: string; alt: str
     return <Image src={m.src} alt={alt} width={size} height={size} sizes={`${size}px`} className="aspect-square h-auto w-full object-cover grayscale-[0.15]" />
   }
   return (
-    <div className="flex aspect-square w-full items-center justify-center bg-ink-2 text-steam" role="img" aria-label={`${name} (사진 준비 중)`}>
-      <span className="font-serif text-[2rem] font-bold opacity-80">{name.slice(0, 1)}</span>
+    <div className="relative flex aspect-square w-full flex-col justify-end bg-paper-2 p-4 text-ink" role="img" aria-label={`${name} (사진 준비 중)`}>
+      <span aria-hidden="true" className="absolute right-3 top-3 font-serif text-[3.2rem] font-black leading-none text-ink/10">{name.slice(0, 1)}</span>
+      <span className="tag self-start !text-[0.8125rem]">사진 준비 중</span>
     </div>
   )
 }

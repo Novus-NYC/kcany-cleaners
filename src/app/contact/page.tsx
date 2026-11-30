@@ -4,6 +4,7 @@ import { PageIntro } from "@/components/ui"
 import { contact } from "@/data/site"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "문의",
   description: "뉴욕한인세탁협회 연락처. 1332 Nostrand Ave., Brooklyn, NY 11226 · 929-502-8322 · kcany.org@gmail.com",
 }
@@ -28,9 +29,9 @@ export default function ContactPage() {
           <ul className="border-t border-ink lg:col-span-6">
             {rows.map((r) => (
               <li key={r.k} className="border-b border-line py-6" data-reveal>
-                <p className="font-mono text-[0.78rem] tracking-[0.14em] text-muted">{r.k}</p>
+                <p className="font-mono text-[0.8125rem] tracking-[0.14em] text-muted">{r.k}</p>
                 {r.href ? (
-                  <a href={r.href} {...(r.external ? { target: "_blank", rel: "noreferrer" } : {})} className={`mt-1 inline-block font-serif ${r.k === "EMAIL" ? "break-all" : ""} text-[1.5rem] font-bold sm:text-[1.8rem]`}>
+                  <a href={r.href} {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`mt-1 inline-block font-serif ${r.k === "EMAIL" ? "break-all" : ""} text-[1.5rem] font-bold sm:text-[1.8rem]`}>
                     <span className="link-u">{r.v}</span>
                   </a>
                 ) : (

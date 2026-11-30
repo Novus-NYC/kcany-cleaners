@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import CountUp from "@/components/CountUp"
@@ -5,7 +6,9 @@ import SplitWords from "@/components/SplitWords"
 import StoryScene, { type StorySlide } from "@/components/story/StoryScene"
 import { ArrowLink, Photo, Tag } from "@/components/ui"
 import { excerpt, formatDate, img, news } from "@/data/content"
-import { board, contact, dues, help, insuranceProgram, nextGathering, org, partners, together } from "@/data/site"
+import { board, contact, dues, help, insuranceProgram, nextGathering, org, partners } from "@/data/site"
+
+export const metadata: Metadata = { alternates: { canonical: "/" } }
 
 const years = new Date().getFullYear() - org.founded.year
 
@@ -24,14 +27,14 @@ const slides: StorySlide[] = (
   return { src: m.src, w: m.w, h: m.h, alt: m.alt, year: d.year, caption: d.caption, tone: d.tone, focus: [d.focus[0], d.focus[1]] as [number, number] }
 })
 
-const card = "max-lg:rounded-sm max-lg:bg-ink/90 max-lg:p-5 max-lg:ring-1 max-lg:ring-line-dark"
+const card = "max-lg:rounded-sm max-lg:bg-ink max-lg:p-5 max-lg:ring-1 max-lg:ring-line-dark"
 
 /** Still photograph for this chapter: shown without JS, without WebGL, or with reduced motion. */
 function StillPrint({ index }: { index: number }) {
   const s = slides[index]
   return (
-    <figure className="story-static">
-      <Image src={s.src} alt={s.alt} fill sizes="(max-width: 1023px) 100vw, 54vw" quality={72} className="object-cover" style={s.tone ? { filter: "grayscale(1) sepia(0.35)" } : undefined} />
+    <figure className={`story-static press-print ${index === 0 ? "press-now" : ""}`} data-reveal={index === 0 ? undefined : "print"}>
+      <Image src={s.src} alt={s.alt} fill sizes="(max-width: 1023px) 100vw, 54vw" quality={72} priority={index === 0} className="object-cover" style={s.tone ? { filter: "grayscale(1) sepia(0.35)" } : undefined} />
       <figcaption className="story-cap is-in">
         <span className="cap-year">{s.year}</span>
         <span className="cap-text">{s.caption}</span>
@@ -79,8 +82,8 @@ export default function HomePage() {
               협회 소개
             </Link>
           </div>
-          <p className="mt-10 hidden items-center gap-3 font-mono text-[0.8rem] tracking-[0.12em] text-muted-dark lg:flex">
-            <span className="inline-block h-8 w-[1.5px] animate-pulse bg-muted-dark motion-reduce:animate-none" aria-hidden="true" />
+          <p className="mt-10 hidden items-center gap-3 font-mono text-[0.875rem] tracking-[0.08em] text-steam/80 lg:flex">
+            <span className="inline-block h-8 w-[1.5px] bg-sky" aria-hidden="true" />
             스크롤하여 {years}년의 이야기 보기
           </p>
         </Chapter>
@@ -103,13 +106,13 @@ export default function HomePage() {
           </p>
           <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line-dark pt-5">
             <div>
-              <dt className="font-mono text-[0.78rem] tracking-[0.1em] text-muted-dark">한인 오너</dt>
+              <dt className="font-mono text-[0.8125rem] tracking-[0.1em] text-muted-dark">한인 오너</dt>
               <dd className="font-serif text-[2.2rem] font-black text-sky">
                 <CountUp to={1000} suffix="+" />
               </dd>
             </div>
             <div>
-              <dt className="font-mono text-[0.78rem] tracking-[0.1em] text-muted-dark">최대 점유율</dt>
+              <dt className="font-mono text-[0.8125rem] tracking-[0.1em] text-muted-dark">최대 점유율</dt>
               <dd className="font-serif text-[2.2rem] font-black text-sky">{org.shareLabel}</dd>
             </div>
           </dl>
@@ -118,8 +121,8 @@ export default function HomePage() {
         {/* 3 · together */}
         <Chapter index={3}>
           <Tag>함께</Tag>
-          <h2 className="mt-5 text-[2rem] font-bold leading-[1.2] sm:text-[2.8rem]">{together[0].title}</h2>
-          <p className="mt-5 text-steam/85">{together[0].body}</p>
+          <h2 className="mt-5 text-[2rem] font-bold leading-[1.2] sm:text-[2.8rem]">같은 일을 하는 사람들이 모입니다.</h2>
+          <p className="mt-5 text-steam/85">신년파티에는 120여 명, 골프대회에는 100여 명이 함께했습니다. 같은 일을 하는 사람끼리 만나 정보를 나누고, 서로의 가게 사정을 듣습니다.</p>
           <p className="mt-4 font-mono text-[0.85rem] tracking-[0.06em] text-sky">신년 모임 · 송년의 밤 · 골프대회 · 낚시대회 · 야유회</p>
         </Chapter>
 
@@ -152,13 +155,13 @@ export default function HomePage() {
           <p className="mt-5 text-steam/85">협회비는 회원 권익보호를 위한 협회 운영의 가장 기본이 되는 경비입니다. {dues.currentYear}년에도 함께 힘을 모아 주세요.</p>
           <dl className="mt-6 space-y-3 border-l-2 border-sky pl-5 text-[0.98rem]">
             <div>
-              <dt className="font-mono text-[0.78rem] tracking-[0.1em] text-muted-dark">ZELLE</dt>
+              <dt className="font-mono text-[0.8125rem] tracking-[0.1em] text-muted-dark">ZELLE</dt>
               <dd>
                 {dues.zelleTo} · {dues.payee}
               </dd>
             </div>
             <div>
-              <dt className="font-mono text-[0.78rem] tracking-[0.1em] text-muted-dark">CHECK</dt>
+              <dt className="font-mono text-[0.8125rem] tracking-[0.1em] text-muted-dark">CHECK</dt>
               <dd>
                 {dues.payee}, {dues.checkAddress}
               </dd>
@@ -239,7 +242,7 @@ export default function HomePage() {
                 <p className="mt-3 max-w-[40rem] text-muted">{excerpt(lead, 130)}</p>
               </Link>
             </article>
-            <ol className="divide-y divide-line border-y border-line lg:col-span-5">
+            <ol className="divide-y divide-line self-start border-y border-line lg:col-span-5">
               {more.map((p, i) => (
                 <li key={p.slug} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}>
                   <Link href={`/news/${p.slug}`} className="group grid grid-cols-[5.5rem_1fr] gap-4 py-5">
@@ -297,8 +300,9 @@ export default function HomePage() {
       <section className="bg-paper" data-theme="light">
         <div className="shell grid gap-14 py-20 sm:py-28 lg:grid-cols-12">
           <div className="lg:col-span-5">
+            <p className="kicker mb-6 text-muted">President · 회장 인사</p>
             <div className="grid grid-cols-[7.5rem_1fr] items-end gap-5">
-              <div className="relative aspect-[4/5] overflow-hidden bg-paper-2" data-reveal="mask">
+              <div className="press-print relative aspect-[4/5] overflow-hidden bg-paper-2" data-reveal="print">
                 <Image src={img(president.photo!).src} alt={img(president.photo!).alt} fill sizes="120px" className="object-cover" />
               </div>
               <div>
@@ -322,7 +326,7 @@ export default function HomePage() {
             <ul className="mt-8 flex flex-wrap gap-x-2 gap-y-2">
               {partners.map((p) => (
                 <li key={p.name}>
-                  <Link href="/partners" className="inline-block border border-line px-3 py-1.5 text-[0.95rem] transition-colors hover:border-ink hover:bg-ink hover:text-paper">
+                  <Link href="/partners" className="chip text-[0.95rem]">
                     {p.name}
                   </Link>
                 </li>

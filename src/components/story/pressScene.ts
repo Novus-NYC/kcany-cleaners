@@ -82,6 +82,12 @@ void main(){
   col += vec3(0.72, 0.88, 1.0) * glow * 0.7;
   col = mix(col, vec3(0.94, 0.95, 0.97), steam * n * 0.35 * uMotion);
 
+  // at rest the press is still warm: a faint haze lifts off the lower edge of the print
+  float low = smoothstep(0.62, 0.0, vUv.y);
+  float haze = noise(vec2(vUv.x * 3.2 + uTime * 0.05, vUv.y * 2.4 - uTime * 0.16));
+  haze *= noise(vec2(vUv.x * 7.0 - uTime * 0.04, vUv.y * 5.0 - uTime * 0.27));
+  col = mix(col, vec3(0.90, 0.94, 0.98), low * haze * 0.22 * uMotion);
+
   // print finish: soft vignette and a fine, slowly moving grain
   vec2 v = vUv - 0.5;
   col *= 1.0 - dot(v, v) * 0.35;

@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { NextSteps, PageIntro } from "@/components/ui"
+import { NextSteps, PageIntro, Photo } from "@/components/ui"
 import { excerpt, formatDate, news } from "@/data/content"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/news" },
   title: "협회소식",
   description: "세미나, 이사회, 시정부 간담회, 신년 모임. 뉴욕한인세탁협회가 회원들과 함께한 활동 소식입니다.",
 }
@@ -22,14 +23,25 @@ export default function NewsPage() {
       <PageIntro
         kicker="News · 협회소식"
         crumb="협회소식"
-        title="세탁협회가 하는 일"
-        lede="협회는 회원들의 비지니스에 대한 이해와 권익 보호, 그리고 세탁 비지니스를 대외적으로 알리는 일을 하고 있습니다. 현장의 기록을 모았습니다."
+        title={"협회가 뛰어온\n현장의 기록"}
+        lede="시정부 간담회와 기자회견, 세미나와 이사회, 신년 모임까지. 협회가 회원들과 함께한 일을 날짜순으로 모았습니다."
+        aside={
+          news[0] && (
+            <Link href={`/news/${news[0].slug}`} className="hangtag group !max-w-[26rem] !px-5 !pb-5 lg:ml-auto">
+              <span className="mb-3 block text-center font-mono text-[0.85rem] tracking-[0.1em] text-muted">최신 소식 · {formatDate(news[0].eventDate ?? news[0].published)}</span>
+              {news[0].images[0] && <Photo image={news[0].images[0]} alt="" sizes="(max-width: 1024px) 100vw, 420px" ratio="3 / 2" priority />}
+              <p className="mt-4 font-serif text-[1.35rem] font-bold leading-snug">
+                <span className="link-u">{news[0].title}</span>
+              </p>
+            </Link>
+          )
+        }
       />
       <section className="bg-paper" data-theme="light">
         <div className="shell py-16 sm:py-24">
           <nav aria-label="연도별 이동" className="flex flex-wrap gap-2">
             {years.map((y) => (
-              <a key={y} href={`#y${y}`} className="border border-line px-3 py-1.5 font-mono text-[0.85rem] hover:border-ink">
+              <a key={y} href={`#y${y}`} className="chip font-mono text-[0.85rem]">
                 {y}
               </a>
             ))}
@@ -49,8 +61,8 @@ export default function NewsPage() {
                         <span className="mt-2 block text-muted">{excerpt(p, 120)}</span>
                       </span>
                       {p.images[0] && (
-                        <span className="relative block aspect-[4/3] overflow-hidden bg-paper-2 max-sm:max-w-[16rem]">
-                          <Image src={p.images[0].src} alt="" fill sizes="(max-width: 640px) 256px, 192px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <span className="relative block aspect-[3/2] overflow-hidden bg-paper-2 max-sm:-order-1 sm:aspect-[4/3]">
+                          <Image src={p.images[0].src} alt="" fill sizes="(max-width: 640px) 92vw, 192px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                         </span>
                       )}
                     </Link>

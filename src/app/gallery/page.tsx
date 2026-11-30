@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import GalleryGrid from "@/components/GalleryGrid"
-import { NextSteps, PageIntro } from "@/components/ui"
+import { NextSteps, PageIntro, Photo } from "@/components/ui"
 import { gallery } from "@/data/content"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/gallery" },
   title: "갤러리",
-  description: "옛날 사진부터 2025년 신년모임까지. 뉴욕한인세탁협회 행사 사진 모음입니다.",
+  description: "협회 스크랩북의 옛날 사진부터 골프대회, 세미나, 송년의 밤, 2025년 신년모임까지. 뉴욕한인세탁협회 회원들이 함께한 행사 사진 모음입니다.",
 }
 
 export default function GalleryPage() {
@@ -25,12 +26,19 @@ export default function GalleryPage() {
         crumb="갤러리"
         title="함께한 얼굴들"
         lede="세미나와 모임, 골프대회와 송년의 밤, 그리고 스크랩북에 남은 옛 사진까지. 사진을 누르면 크게 볼 수 있습니다."
+        print={
+          <div className="contact-strip">
+            <Photo media="story/party-2025-dance" sizes="(max-width: 640px) 100vw, 520px" ratio="13 / 10" priority />
+            <Photo media="story/archive-picnic" sizes="(max-width: 640px) 50vw, 380px" ratio="1 / 1" priority />
+            <Photo media="story/fishing-2018" sizes="(max-width: 640px) 50vw, 380px" ratio="1 / 1" priority />
+          </div>
+        }
       />
       <section className="bg-paper" data-theme="light">
         <div className="shell py-14 sm:py-20">
           <nav aria-label="앨범 이동" className="flex flex-wrap gap-2">
             {ordered.map((g, i) => (
-              <a key={g.album} href={`#album-${i}`} className="border border-line px-3 py-1.5 text-[0.9rem] hover:border-ink">
+              <a key={g.album} href={`#album-${i}`} className="chip text-[0.9rem]">
                 {g.album}
               </a>
             ))}

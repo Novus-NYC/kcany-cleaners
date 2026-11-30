@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
+import ScrollSpy from "@/components/ScrollSpy"
 import Link from "next/link"
 import { PageIntro } from "@/components/ui"
 import { formatDate, getNews, getResource, resourceHref } from "@/data/content"
 import { contact, help, partners } from "@/data/site"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/help" },
   title: "도움받기",
   description: "티켓을 받았을 때, 보일러 인스펙션, 보험 퇴출, 최저임금과 노동법, 라이센스 갱신까지. 상황별로 협회 자료와 연락처를 정리했습니다.",
 }
@@ -20,12 +22,20 @@ export default function HelpPage() {
         title={"무엇을\n도와드릴까요?"}
         lede="지금 겪고 계신 상황을 고르세요. 협회가 그동안 정리한 자료와 경험, 도움이 되는 연락처를 한곳에 모았습니다. 잘 모르시겠으면 바로 전화 주세요."
         aside={
-          <div className="border border-line-dark p-6">
-            <p className="font-mono text-[0.8rem] tracking-[0.12em] text-muted-dark">협회 대표전화</p>
-            <a href={contact.phoneHref} className="mt-2 block font-serif text-[2.2rem] font-black text-sky">
-              {contact.phoneDisplay}
+          <div className="hangtag lg:ml-auto">
+            <p className="text-center font-mono text-[0.85rem] tracking-[0.12em] text-muted">협회 대표전화</p>
+            <a href={contact.phoneHref} className="group mt-2 flex items-center justify-center gap-3 font-serif text-[2.2rem] font-black text-ink">
+              <span className="link-u">{contact.phoneDisplay}</span>
+              <span aria-hidden="true" className="font-sans text-[1.4rem] text-blue transition-transform duration-300 group-hover:translate-x-1">→</span>
             </a>
-            <p className="mt-2 text-steam/75">카카오톡 ID {contact.kakaoId} · {contact.email}</p>
+            <div className="perf my-4 text-ink" aria-hidden="true" />
+            <p className="text-center text-[0.95rem] text-muted">
+              카카오톡 ID {contact.kakaoId}
+              <br />
+              <a href={contact.emailHref} className="break-all underline underline-offset-4">
+                {contact.email}
+              </a>
+            </p>
           </div>
         }
       />
@@ -33,6 +43,7 @@ export default function HelpPage() {
       <section className="bg-paper" data-theme="light">
         <div className="shell grid gap-12 py-14 sm:py-20 lg:grid-cols-12">
           {/* situation index */}
+          <ScrollSpy label="상황 목록" />
           <nav aria-label="상황 목록" className="lg:col-span-4">
             <ol className="lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)]">
               {help.map((h, i) => (

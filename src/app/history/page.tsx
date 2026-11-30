@@ -5,6 +5,7 @@ import { gallery, img } from "@/data/content"
 import { presidents, timeline } from "@/data/site"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/history" },
   title: "연혁",
   description: "1978년 발기총회부터 오늘까지. 뉴욕한인세탁협회의 연혁과 역대 회장, 협회 스크랩북에 남은 옛 기록을 소개합니다.",
 }
@@ -20,7 +21,7 @@ export default function HistoryPage() {
         crumb="연혁"
         title={"1978년부터,\n자긍심을 지켜온 기록"}
         lede="뉴욕한인세탁협회는 뉴욕에서 자타가 공인하는 한인의 대표 비지니스로 꾸준히 성장해 왔습니다. 코로나19와 경기 침체 속에서도 전문 비지니스로서의 자부심을 지키고 있습니다."
-        aside={<Photo media="story/archive-officers" className="max-w-[320px] lg:ml-auto" sizes="320px" ratio="4 / 5" caption="협회 스크랩북에 남은 초창기 임원 사진" priority objectPosition="50% 35%" />}
+        aside={<Photo media="story/archive-officers" className="max-w-[320px] lg:ml-auto lg:mr-8" sizes="320px" ratio="4 / 5" caption="협회 스크랩북에 남은 초창기 임원 사진" priority objectPosition="50% 35%" mount="tape" />}
       />
 
       {/* timeline */}
@@ -45,7 +46,7 @@ export default function HistoryPage() {
                     </div>
                     {e.image && (
                       <div className="relative ml-[5.5rem] aspect-[3/2] overflow-hidden bg-paper-2 md:ml-0">
-                        <Image src={img(e.image).src} alt={img(e.image).alt} fill sizes="(max-width: 768px) 80vw, 240px" className="object-cover" />
+                        <Image src={img(e.image).src} alt={img(e.image).alt} width={320} height={213} className="h-full w-full object-cover" />
                       </div>
                     )}
                   </li>
@@ -75,7 +76,7 @@ export default function HistoryPage() {
               {clippings.map((c, i) => (
                 <li key={c.src} className="mb-4 break-inside-avoid" data-reveal style={{ ["--d" as string]: `${(i % 4) * 70}ms` }}>
                   <div className="relative overflow-hidden bg-ink-2" style={{ aspectRatio: `${c.w} / ${c.h}` }}>
-                    <Image src={c.src} alt="협회 스크랩북에 보관된 옛 신문 기사와 사진" fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px" className="object-cover sepia-[0.15]" />
+                    <Image src={c.src} alt="협회 스크랩북에 보관된 옛 신문 기사와 사진" width={300} height={Math.round((300 * c.h) / c.w)} className="h-full w-full object-cover sepia-[0.15]" />
                   </div>
                 </li>
               ))}

@@ -6,6 +6,10 @@ import type { Img } from "@/data/content"
 
 export default function GalleryGrid({ title, images, archive }: { title: string; images: Img[]; archive?: boolean }) {
   const [open, setOpen] = useState<number | null>(null)
+  // first rows only; the rest load when asked for (the viewer still steps through every photo)
+  const first = archive ? 6 : 4
+  const [all, setAll] = useState(images.length <= first + 2)
+  const shown = all ? images : images.slice(0, first)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const lastFocus = useRef<HTMLElement | null>(null)
 
@@ -42,8 +46,8 @@ export default function GalleryGrid({ title, images, archive }: { title: string;
   return (
     <>
       <ul className={`mt-4 grid gap-2 ${archive ? "grid-cols-3 sm:grid-cols-4 lg:grid-cols-6" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"}`}>
-        {images.map((im, i) => (
-          <li key={im.src} data-reveal="fade" style={{ ["--d" as string]: `${(i % 6) * 40}ms` }}>
+        {shown.map((im, i) => (
+          <li key={im.src} data-reveal={i < first ? "fade" : undefined} style={{ ["--d" as string]: `${(i % 6) * 40}ms` }}>
             <button
               type="button"
               onClick={(e) => show(i, e.currentTarget)}
@@ -51,11 +55,16 @@ export default function GalleryGrid({ title, images, archive }: { title: string;
               style={{ aspectRatio: archive ? "3 / 4" : "4 / 3" }}
               aria-label={`${alt(i)} 크게 보기`}
             >
-              <Image src={im.src} alt={alt(i)} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px" quality={60} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image src={im.src} alt={alt(i)} width={300} height={archive ? 400 : 225} quality={60} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </button>
           </li>
         ))}
       </ul>
+      {!all && (
+        <button type="button" onClick={() => setAll(true)} className="btn btn-ghost mt-4 !min-h-[2.75rem] text-[0.95rem]">
+          나머지 {images.length - first}장 더 보기
+        </button>
+      )}
       <dialog
         ref={dialogRef}
         onClose={close}

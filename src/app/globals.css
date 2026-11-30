@@ -64,7 +64,7 @@
 
   /* Claim-ticket label, the site's recurring tag motif */
   .tag {
-    @apply relative inline-flex items-center gap-2 font-mono text-[0.8125rem] tracking-[0.08em];
+    @apply relative inline-flex items-center gap-2 font-mono text-[0.875rem] tracking-[0.06em];
     padding: 0.3rem 0.75rem 0.3rem 1.35rem;
     background: var(--sky);
     color: var(--ink);
@@ -130,14 +130,38 @@
   .btn-on-sky { --press: var(--ink); }
   .btn-on-sky:focus-visible, .btn-on-sky:active { color: var(--paper); }
 
-  /* text-size control in the header */
-  .size-btn {
-    @apply inline-flex h-10 min-w-[2.5rem] items-center justify-center px-1 font-serif font-bold;
-    border-radius: 2px;
-    transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+  /* chips (filters, year and album jumps, partner names): the same sky press band as buttons */
+  .chip {
+    @apply relative inline-flex items-center gap-2 border border-ink/25 px-3 py-1.5;
+    isolation: isolate; overflow: hidden; border-radius: 2px;
+    transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
   }
-  .size-btn[aria-pressed="true"] { background: var(--sky); color: var(--ink); }
-  @media (hover: hover) { .size-btn:hover { box-shadow: inset 0 0 0 1.5px currentColor; } }
+  .chip::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sky);
+    clip-path: inset(0 100% 0 0); transition: clip-path 0.45s var(--ease);
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  @media (hover: hover) {
+    .chip:hover { color: var(--ink); border-color: var(--ink); }
+    .chip:hover::before { clip-path: inset(0 0 0 0); }
+  }
+  .chip:focus-visible::before, .chip:active::before { clip-path: inset(0 0 0 0); }
+  .chip:focus-visible, .chip:active { color: var(--ink); }
+
+  /* KO / EN switch in the header and mobile menu: the current language is a filled sky tag */
+  .lang-switch { @apply flex items-center gap-1 font-mono text-[0.85rem] font-medium tracking-[0.08em]; }
+  .lang-switch a {
+    @apply inline-flex h-10 min-w-[2.5rem] items-center justify-center px-1.5;
+    position: relative; isolation: isolate; overflow: hidden; border-radius: 2px;
+    transition: color 0.25s var(--ease);
+  }
+  .lang-switch a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sky); clip-path: inset(0 100% 0 0); transition: clip-path 0.4s var(--ease); }
+  .lang-switch a[aria-current="true"] { color: var(--ink); }
+  .lang-switch a[aria-current="true"]::before { clip-path: inset(0 0 0 0); }
+  @media (hover: hover) { .lang-switch a:hover { color: var(--ink); } .lang-switch a:hover::before { clip-path: inset(0 0 0 0); } }
+  .lang-switch a:focus-visible { color: var(--ink); }
+  .lang-switch a:focus-visible::before { clip-path: inset(0 0 0 0); }
+  @media (hover: hover) { .lang-switch a[aria-current="true"]:hover { box-shadow: inset 0 0 0 2px var(--ink); } }
 
   .link-u {
     background-image: linear-gradient(currentColor, currentColor);
@@ -147,6 +171,19 @@
     transition: background-size 0.35s var(--ease);
   }
   .link-u:hover, .link-u:focus-visible { background-size: 100% 1.5px; }
+  /* a whole linked card (photo + title) presses its title underline in */
+  @media (hover: hover) { .group:hover .link-u { background-size: 100% 1.5px; } }
+  .group:focus-visible .link-u { background-size: 100% 1.5px; }
+
+  /* nav: the current page keeps its line; hovering presses it heavier */
+  .nav-link[aria-current="page"] { background-size: 100% 1.5px; }
+  .nav-link { transition: background-size 0.35s var(--ease), background-position 0s; }
+  @media (hover: hover) { .nav-link[aria-current="page"]:hover { background-size: 100% 3px; } }
+  .nav-link[aria-current="page"]:focus-visible { background-size: 100% 3px; }
+
+  /* linked photos settle a little closer inside their frame */
+  .press-zoom img { transition: transform 0.8s var(--ease); }
+  @media (hover: hover) { .group:hover .press-zoom img { transform: scale(1.04); } }
 
   .rule { border-top: 1px solid var(--line); }
   .rule-dark { border-top: 1px solid var(--line-dark); }
@@ -177,10 +214,31 @@
   transition: clip-path 0.9s var(--ease), opacity 0.5s var(--ease);
 }
 .js [data-reveal="press"] { transform: scaleX(0.96); transform-origin: left center; }
+/*
+  Photos arrive like a print coming off the press: a navy plate slides off to the right
+  and the image underneath (already painted, so it still counts for LCP) settles from 1.06.
+  .press-now runs on load without JS (above-the-fold prints); [data-reveal="print"] waits for view.
+*/
+.press-print { position: relative; overflow: hidden; }
+.press-print::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, var(--sky) 0 3px, var(--ink-2) 3px);
+  transform: translateX(101%);
+}
+.press-now::after { animation: plateOff 1s var(--ease) 0.15s both; }
+.press-now img { animation: printSettle 1.4s var(--ease) 0.15s both; }
+@keyframes plateOff { from { transform: translateX(0); } to { transform: translateX(101%); } }
+@keyframes printSettle { from { scale: 1.06; } to { scale: 1; } }
+.js [data-reveal="print"] { opacity: 1; transform: none; }
+.js [data-reveal="print"]::after { transform: translateX(0); transition: transform 1s var(--ease); transition-delay: var(--d, 0ms); }
+.js [data-reveal="print"] img { scale: 1.06; transition: scale 1.4s var(--ease), transform 0.8s var(--ease); transition-delay: var(--d, 0ms); }
+.js [data-reveal="print"].is-in::after { transform: translateX(101%); }
+.js [data-reveal="print"].is-in img { scale: 1; }
 .js [data-reveal].is-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-enter, .press-line, .split-w > span { animation: none !important; }
+  .page-enter, .page-plate, .split-w > span, .intro-rise { animation: none !important; }
+  .page-plate { display: none; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
@@ -188,6 +246,8 @@
     scroll-behavior: auto !important;
   }
   .js [data-reveal] { opacity: 1; transform: none; clip-path: none; }
+  .press-print::after { display: none; }
+  .press-print img { scale: 1 !important; }
 }
 
 /* ---------- Home story (scroll scene) ---------- */
@@ -205,7 +265,7 @@
 }
 /* the print: one large framed photograph beside the story copy */
 .story-frame {
-  position: absolute; left: 46vw; right: 4.5rem; top: calc(var(--nav-h) + 4vh); bottom: 6vh;
+  position: absolute; left: 46vw; right: max(4.5rem, calc((100vw - 78rem) / 2 + 2.5rem)); top: calc(var(--nav-h) + 4vh); bottom: 6vh;
   overflow: hidden; background: var(--ink-2); box-shadow: 0 0 0 1px var(--line-dark);
 }
 .story-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.6s var(--ease); }
@@ -215,18 +275,27 @@
   padding: 3rem 1.25rem 1rem; color: var(--steam);
   background: linear-gradient(to bottom, rgba(2, 30, 74, 0), rgba(2, 30, 74, 0.82));
 }
-.story-cap .cap-year { white-space: nowrap; font-family: var(--font-serif), serif; font-weight: 900; font-size: 2.2rem; line-height: 1; color: var(--sky); }
+/* the year rides on a claim tag pinned to the print */
+.story-cap .cap-year {
+  white-space: nowrap; font-family: var(--font-serif), serif; font-weight: 900; font-size: 1.9rem; line-height: 1;
+  color: var(--ink); background: var(--sky); padding: 0.3rem 0.8rem 0.35rem 1.4rem; margin-left: -1.25rem;
+  clip-path: polygon(0.6rem 0, 100% 0, 100% 100%, 0.6rem 100%, 0 50%);
+}
 .story-cap .cap-text { padding-bottom: 0.2rem; font-size: 0.95rem; line-height: 1.4; }
 .story-cap > span { transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
 .story-cap:not(.is-in) > span { transition: none; opacity: 0; transform: translateY(8px); }
 .story-cap .cap-text { transition-delay: 60ms; }
 
+.chapter:first-child { min-height: 100vh; min-height: 100svh; }
 .story-chapters { position: relative; margin-top: -100vh; margin-top: -100lvh; z-index: 2; }
-.chapter { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--nav-h) + 2rem) 0 3rem; }
+/* chapters after the opening are a little shorter than a screen, so the next copy arrives as the last leaves */
+.chapter { position: relative; min-height: 70vh; min-height: 70svh; display: flex; align-items: center; padding: calc(var(--nav-h) + 2rem) 0 3rem; }
 
 /* still photographs used when there's no JS, no WebGL, or reduced motion */
+.story-static.press-print { position: absolute; }
+.story-static::after { z-index: 3; }
 .story-static {
-  display: none; position: absolute; left: 46vw; right: 4.5rem; top: calc(var(--nav-h) + 4vh); bottom: 6vh; overflow: hidden;
+  display: none; position: absolute; left: 46vw; right: max(4.5rem, calc((100vw - 78rem) / 2 + 2.5rem)); top: calc(var(--nav-h) + 4vh); bottom: 6vh; overflow: hidden;
 }
 .no-scene .story-static { display: block; }
 .no-scene .story-frame { display: none; }
@@ -237,9 +306,20 @@ html:not(.js) .story-static { display: block; }
 @media (max-width: 1023px) {
   /* phones and tablets: the print owns the top band, copy scrolls up beneath it */
   .story-frame, .story-static { left: 1.25rem; right: 1.25rem; top: calc(var(--nav-h) + 2.6rem); bottom: auto; height: 34svh; }
-  .chapter { display: block; padding: calc(var(--nav-h) + 2.6rem + 34svh + 1.25rem) 0 12svh; }
+  /* each chapter opens with the print uncovered, then its card; no dead band after the copy */
+  .chapter, .chapter:first-child { display: block; min-height: 0; padding: calc(var(--nav-h) + 2.6rem + 34svh + 1.25rem) 0 8svh; }
+  /*
+    Phones: no sticky print and no WebGL. Each chapter carries its own print, which comes
+    off the press (CSS plate) as it enters, then its card. Nothing ever covers a photo.
+  */
+  .story-frame { display: none; }
+  .story-static { display: block; }
+  .chapter + .chapter { padding-top: calc(34svh + 1.25rem); }
+  .chapter:first-child { padding-top: calc(var(--nav-h) + 2.6rem + 24svh + 1rem); }
+  .chapter:first-child .story-static { height: 24svh; }
+  .chapter + .chapter .story-static { top: 0; }
   .story-cap { padding: 2rem 0.9rem 0.7rem; gap: 0.7rem; }
-  .story-cap .cap-year { font-size: 1.6rem; }
+  .story-cap .cap-year { font-size: 1.35rem; margin-left: -0.9rem; }
   .story-cap .cap-text { font-size: 0.85rem; }
 }
 
@@ -250,19 +330,33 @@ html:not(.js) .story-static { display: block; }
 
 html:not(.js) .nav-toggle { display: none; }
 
-/* ---------- Page entry: a press line sweeps under the header, the page settles in ---------- */
-.page-enter { animation: pageIn 0.55s var(--ease) both; }
-@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
-.press-line {
-  position: fixed; left: 0; right: 0; top: var(--nav-h); height: 3px; z-index: 49;
-  background: var(--sky); transform-origin: left center; pointer-events: none;
-  animation: pressLine 0.9s var(--ease) both;
+/* ---------- Page entry: a navy plate slides off to the right (sky edge leading), the page settles ---------- */
+/* (no transform on the page wrapper: it would trap the fixed story rail inside it) */
+html:not(.navigated) .page-plate { display: none; }
+.page-plate {
+  position: fixed; inset: 0; z-index: 45; pointer-events: none;
+  background: var(--sky);
+  clip-path: polygon(2.2rem 0, 100% 0, 100% 100%, 2.2rem 100%, 0 50%);
+  animation: plateAway 0.7s cubic-bezier(0.65, 0, 0.25, 1) both;
 }
-@keyframes pressLine {
-  0% { transform: scaleX(0); opacity: 1; }
-  60% { transform: scaleX(1); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 0; }
+@keyframes plateAway { from { transform: translateX(-2.2rem); } to { transform: translateX(101%); } }
+/* the association seal rides the plate */
+.page-plate::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 4.5rem; height: 4.5rem; margin: -2.25rem 0 0 -2.25rem;
+  background: url(/brand/emblem-black.png) center / contain no-repeat; opacity: 0.85;
 }
+
+/* the intro print hangs over the edge of the navy band (lower half sits on paper) */
+.intro-print { background: linear-gradient(to bottom, var(--ink) 0 55%, var(--paper) 55%); }
+.intro-print + * { margin-top: 0; }
+
+/* intro copy settles in on load without waiting for JS (keeps LCP on the first paint) */
+.intro-rise { animation: introRise 0.7s var(--ease) 0.35s both; }
+@keyframes introRise { from { opacity: 0.01; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+
+/* headline lines are broken by hand (\n) and short enough to never wrap on phones,
+   so the fallback serif and Noto Serif KR break identically (no shift when the font swaps in) */
+@media (max-width: 639px) { .split-line--lock { white-space: nowrap; } }
 
 /* ---------- Headlines: words rise out of a clipped line, one after another ---------- */
 .split-w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
@@ -282,7 +376,7 @@ html:not(.js) .nav-toggle { display: none; }
 .story-rail ol::after { background: var(--sky); transform-origin: top; transform: scaleY(var(--p, 0)); }
 .story-rail a {
   position: relative; z-index: 1; display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem;
-  min-height: 2.4rem; padding-right: 0.45rem; color: var(--muted-dark); font-family: var(--font-mono), monospace;
+  min-height: 2.4rem; min-width: 2.4rem; padding-right: 0.45rem; color: var(--muted-dark); font-family: var(--font-mono), monospace;
   font-size: 0.8rem; letter-spacing: 0.08em;
 }
 .story-rail a .dot {
@@ -292,7 +386,8 @@ html:not(.js) .nav-toggle { display: none; }
 .story-rail a[aria-current="step"] { color: var(--steam); }
 .story-rail a[aria-current="step"] .dot { background: var(--sky); box-shadow: none; transform: scale(1.15); }
 .story-rail .label { transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
-@media (hover: hover) { .story-rail a:hover { color: var(--steam); } .story-rail a:hover .dot { box-shadow: inset 0 0 0 2px var(--sky); } }
+@media (hover: hover) { .story-rail a:hover { color: var(--steam); } .story-rail a:hover .dot { box-shadow: inset 0 0 0 3px var(--sky); transform: scale(1.35); } }
+.story-rail a:focus-visible .dot { box-shadow: inset 0 0 0 3px var(--sky); transform: scale(1.35); }
 /* the gutter beside the print only fits dots; names are in the tooltip and for screen readers */
 .story-rail .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (max-width: 1023px) { .story-rail { display: none; } }
@@ -302,7 +397,7 @@ html:not(.js) .nav-toggle { display: none; }
 @media (max-width: 1023px) {
   .story-bar {
     display: flex; position: fixed; left: 0; right: 0; top: var(--nav-h); z-index: 40; align-items: center; gap: 0.6rem;
-    padding: 0.35rem 1.25rem; background: rgba(2, 40, 98, 0.94); color: var(--steam);
+    padding: 0.35rem 1.25rem; background: var(--ink); color: var(--steam); border-bottom: 1px solid var(--line-dark);
     font-family: var(--font-mono), monospace; font-size: 0.78rem; letter-spacing: 0.06em;
     transition: opacity 0.4s var(--ease), visibility 0.4s;
   }
@@ -315,16 +410,12 @@ html:not(.js) .nav-toggle { display: none; }
 .footer-mark { font-size: min(11.4vw, 9.6rem); line-height: 0.95; letter-spacing: -0.035em; white-space: nowrap; }
 [tabindex="-1"]:focus { outline: none; }
 
-/* enlarged text: the header trades the link row for the big menu button */
-html[data-text="lg"] .desk-nav, html[data-text="xl"] .desk-nav { display: none; }
-html.js[data-text="lg"] .nav-toggle, html.js[data-text="xl"] .nav-toggle { display: flex; }
-
 /* ---------- Print: members print notices and guides to post in the shop ---------- */
 @media print {
   @page { margin: 16mm; }
   html { font-size: 92%; }
   body { background: #fff !important; color: #000 !important; }
-  header, footer, .no-print, .press-line, .story-rail, .story-bar, nav[aria-label="현재 위치"] { display: none !important; }
+  header, footer, .no-print, .page-plate, .story-rail, .story-bar, nav[aria-label="현재 위치"] { display: none !important; }
   section, main, article, div { background: transparent !important; color: #000 !important; box-shadow: none !important; }
   .text-steam, .text-steam\/80, .text-steam\/85, .text-muted-dark { color: #000 !important; }
   .pt-nav { padding-top: 0 !important; }
@@ -338,3 +429,87 @@ html.js[data-text="lg"] .nav-toggle, html.js[data-text="xl"] .nav-toggle { displ
   .print-one main .print-target, .print-one main .print-target * { visibility: visible; }
   .print-one main .print-target { position: absolute; left: 0; top: 0; width: 100%; border: 0; }
 }
+
+/* ---------- 404: a claim ticket hanging from its hook ---------- */
+.ticket {
+  position: relative; width: min(19rem, 100%); padding: 2.4rem 1.6rem 1.6rem;
+  background: var(--paper); color: var(--ink); border-radius: 2px;
+  transform-origin: 50% 0.9rem; rotate: -3deg;
+  box-shadow: 0 24px 48px -24px rgba(0, 10, 30, 0.6);
+  animation: ticketSway 7s ease-in-out infinite alternate, ticketIn 0.9s var(--ease) 0.2s both;
+}
+/* punched hole the tag hangs from */
+.ticket::before {
+  content: ""; position: absolute; left: 50%; top: 0.7rem; width: 0.8rem; height: 0.8rem; margin-left: -0.4rem;
+  border-radius: 999px; background: var(--ink); box-shadow: inset 0 0 0 2px rgba(2, 40, 98, 0.25);
+}
+.ticket-stub { display: flex; flex-direction: column; align-items: center; padding-bottom: 0.9rem; }
+.ticket-body { padding-top: 1rem; }
+.ticket-stamp {
+  justify-self: start; padding: 0.05rem 0.5rem; color: var(--blue); font-weight: 500;
+  box-shadow: inset 0 0 0 1.5px currentColor; rotate: -4deg;
+}
+@keyframes ticketSway { from { rotate: -3.6deg; } to { rotate: -1.8deg; } }
+@keyframes ticketIn { from { translate: 0 -24px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ticket { animation: none !important; } }
+
+/* ---------- Events intro: the next gathering as a claim ticket that presses flat on hover ---------- */
+.intro-ticket {
+  position: relative; display: block; max-width: 24rem; padding: 1.6rem 1.6rem 1.5rem 2.2rem;
+  background: var(--paper); color: var(--ink); rotate: -2deg; transform-origin: 0 50%;
+  clip-path: polygon(0.9rem 0, 100% 0, 100% 100%, 0.9rem 100%, 0 50%);
+  transition: rotate 0.5s var(--ease), translate 0.5s var(--ease);
+}
+.intro-ticket::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.5rem; background: var(--sky);
+  transform-origin: left; transition: scale 0.5s var(--ease);
+}
+@media (hover: hover) { .intro-ticket:hover { rotate: 0deg; translate: 0 2px; } .intro-ticket:hover::before { scale: 1.8 1; } }
+.intro-ticket:focus-visible { rotate: 0deg; }
+@media (prefers-reduced-motion: reduce) { .intro-ticket { rotate: none; } }
+
+/* ---------- Gallery intro: a contact strip of three prints ---------- */
+.contact-strip { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 0.5rem; }
+@media (max-width: 639px) { .contact-strip { grid-template-columns: 1fr 1fr; } .contact-strip > :first-child { grid-column: 1 / -1; } }
+
+/* ---------- Hang tag: the claim ticket as a card (help phone, reused by the 404 ticket look) ---------- */
+.hangtag {
+  position: relative; display: block; max-width: 24rem; padding: 2.4rem 1.6rem 1.5rem;
+  background: var(--paper); color: var(--ink); border-radius: 2px; rotate: 2deg; transform-origin: 50% 0.9rem;
+  transition: rotate 0.5s var(--ease), translate 0.5s var(--ease);
+}
+.hangtag::before {
+  content: ""; position: absolute; left: 50%; top: 0.75rem; width: 0.8rem; height: 0.8rem; margin-left: -0.4rem;
+  border-radius: 999px; background: var(--ink); box-shadow: inset 0 0 0 2px rgba(2, 40, 98, 0.25);
+}
+@media (hover: hover) { .hangtag:hover { rotate: 0deg; translate: 0 2px; } }
+.hangtag:focus-within { rotate: 0deg; }
+@media (prefers-reduced-motion: reduce) { .hangtag { rotate: none; } }
+
+/* ---------- Claim tag pinned to a print's corner ---------- */
+.print-tag {
+  position: absolute; left: -0.5rem; bottom: 1rem; z-index: 2;
+  display: inline-flex; align-items: baseline; gap: 0.6rem; padding: 0.4rem 0.9rem 0.4rem 1.5rem;
+  background: var(--sky); color: var(--ink); font-family: var(--font-mono), monospace; font-size: 0.85rem; letter-spacing: 0.04em;
+  clip-path: polygon(0.6rem 0, 100% 0, 100% 100%, 0.6rem 100%, 0 50%);
+}
+.print-tag b { font-family: var(--font-serif), serif; font-size: 1.3rem; font-weight: 900; letter-spacing: 0; }
+
+/* ---------- Scrapbook mount: two strips of tape hold an archive print ---------- */
+.taped { position: relative; rotate: -1.5deg; }
+.taped::before, .taped::after {
+  content: ""; position: absolute; z-index: 3; width: 6.5rem; height: 1.6rem; pointer-events: none;
+  background: rgba(235, 241, 249, 0.55); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+.taped::before { left: -1.4rem; top: 0.9rem; rotate: -38deg; }
+.taped::after { right: -1.4rem; top: 0.9rem; rotate: 38deg; }
+
+/* help index: the situation being read is marked (bold, blue, a rule pressed in from the left) */
+nav[aria-label="상황 목록"] a { position: relative; transition: color 0.3s var(--ease); }
+nav[aria-label="상황 목록"] a::before {
+  content: ""; position: absolute; left: -0.9rem; top: 0.9rem; bottom: 0.9rem; width: 3px; background: var(--blue);
+  transform: scaleY(0); transition: transform 0.35s var(--ease);
+}
+nav[aria-label="상황 목록"] a[aria-current="location"] { color: var(--blue); }
+nav[aria-label="상황 목록"] a[aria-current="location"]::before { transform: scaleY(1); }
+@media (max-width: 1023px) { nav[aria-label="상황 목록"] a::before { left: -0.6rem; } }

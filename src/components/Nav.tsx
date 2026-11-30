@@ -5,7 +5,6 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { contact, nav, org, primaryCta } from "@/data/site"
-import TextSize from "./TextSize"
 
 type Theme = "dark" | "light"
 
@@ -47,6 +46,16 @@ export default function Nav() {
 
   useEffect(() => setOpen(false), [pathname])
 
+  // the page plate (template.tsx) only plays on in-site navigation, never on the first load
+  const firstPath = useRef(true)
+  useEffect(() => {
+    if (firstPath.current) {
+      firstPath.current = false
+      return
+    }
+    document.documentElement.classList.add("navigated")
+  }, [pathname])
+
   // mobile panel: lock scroll, trap focus, close on Escape
   useEffect(() => {
     if (!open) return
@@ -85,21 +94,42 @@ export default function Nav() {
   const surface = !scrolled && dark ? "bg-transparent border-transparent" : dark ? "bg-ink border-line-dark" : "bg-paper border-line"
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/")
 
+  // language switch: English is one page (/en); "KO" returns to the Korean page the visitor came from
+  const onEn = pathname === "/en"
+  const [koPath, setKoPath] = useState("/")
+  useEffect(() => {
+    if (pathname !== "/en") setKoPath(pathname)
+  }, [pathname])
+  const langSwitch = (className = "") => (
+    <div role="group" aria-label="언어 선택 (Language)" className={`lang-switch ${className}`}>
+      <Link href={koPath} lang="ko" hrefLang="ko" aria-current={onEn ? undefined : "true"} title="한국어">
+        KO
+      </Link>
+      <span aria-hidden="true" className="opacity-50">/</span>
+      <Link href="/en" lang="en" hrefLang="en" aria-current={onEn ? "true" : undefined} title="English">
+        EN
+      </Link>
+    </div>
+  )
+
   return (
     <header data-theme={dark ? "dark" : "light"} className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${surface} ${dark ? "text-steam" : "text-ink"}`}>
       <div className="shell flex h-nav items-center justify-between gap-6">
-        <Link href="/" className="group flex items-center gap-3" aria-label={`${org.nameKo} 홈`}>
+        <Link href="/" className="group flex items-center gap-3">
           <Image
             src={dark ? "/brand/emblem-white.png" : "/brand/emblem-black.png"}
             alt=""
             width={40}
             height={40}
-            className="h-9 w-9 transition-transform duration-500 group-hover:rotate-[-8deg] sm:h-10 sm:w-10"
+            className="h-9 w-9 transition-transform duration-300 group-hover:scale-90 group-active:scale-[0.85] sm:h-10 sm:w-10"
             priority
           />
           <span className="leading-tight">
-            <span className="block font-serif text-[1.05rem] font-bold tracking-[-0.01em] sm:text-[1.15rem]">{org.nameKo}</span>
-            <span className={`block whitespace-nowrap font-mono text-[0.7rem] tracking-[0.12em] ${dark ? "text-muted-dark" : "text-muted"}`}>KCANY · SINCE 1978</span>
+            <span className="sr-only">홈: </span>
+            <span className="block font-serif text-[1.05rem] font-bold tracking-[-0.01em] sm:text-[1.15rem]">
+              <span className="link-u">{org.nameKo}</span>
+            </span>
+            <span className={`block whitespace-nowrap font-mono text-[0.8125rem] tracking-[0.04em] ${dark ? "text-muted-dark" : "text-muted"}`}>KCANY · SINCE 1978</span>
           </span>
         </Link>
 
@@ -110,7 +140,7 @@ export default function Nav() {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`link-u py-2 ${isActive(item.href) ? "bg-[length:100%_1.5px]" : ""}`}
+                  className="nav-link link-u py-2"
                 >
                   {item.label}
                 </Link>
@@ -120,10 +150,7 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <TextSize className="hidden lg:flex" />
-          <Link href="/en" lang="en" hrefLang="en" className="hidden h-10 items-center px-1 font-mono text-[0.85rem] font-medium tracking-[0.08em] underline-offset-4 hover:underline lg:inline-flex" title="English">
-            EN
-          </Link>
+          {langSwitch("hidden lg:flex")}
           <Link href={primaryCta.href} className="btn btn-primary hidden !min-h-[2.6rem] whitespace-nowrap !px-4 text-[0.95rem] sm:inline-flex">
             {primaryCta.label}
           </Link>
@@ -179,8 +206,10 @@ export default function Nav() {
           </div>
           <nav aria-label="모바일 메뉴" className="shell flex-1 pb-10 pt-4">
             <div className="mb-4 flex items-center justify-between gap-4 border border-line-dark px-4 py-2">
-              <span className="font-semibold">글자 크기</span>
-              <TextSize />
+              <span className="font-semibold">
+                언어 <span lang="en" className="font-normal text-muted-dark">Language</span>
+              </span>
+              {langSwitch()}
             </div>
             <ul className="divide-y divide-line-dark border-y border-line-dark">
               {[{ href: "/", label: "홈", en: "Home" }, ...nav].map((item, i) => (
@@ -192,15 +221,11 @@ export default function Nav() {
                     style={{ animation: `menuIn .45s ${i * 30}ms both cubic-bezier(.2,.7,.2,1)` }}
                   >
                     <span className="font-serif text-[1.6rem] font-bold">{item.label}</span>
-                    <span className="font-mono text-[0.75rem] tracking-[0.14em] text-muted-dark">{item.en.toUpperCase()}</span>
+                    <span className="font-mono text-[0.8125rem] tracking-[0.14em] text-muted-dark">{item.en.toUpperCase()}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href="/en" lang="en" className="mt-6 flex items-baseline justify-between border-b border-line-dark py-3">
-              <span className="font-serif text-[1.3rem] font-bold">English</span>
-              <span className="font-mono text-[0.75rem] tracking-[0.14em] text-muted-dark">ABOUT KCANY</span>
-            </Link>
             <Link href={primaryCta.href} className="btn btn-primary mt-8 w-full">
               {primaryCta.label} <span className="arrow" aria-hidden="true">→</span>
             </Link>

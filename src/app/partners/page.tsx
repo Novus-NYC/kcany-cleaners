@@ -3,6 +3,7 @@ import { NextSteps, PageIntro } from "@/components/ui"
 import { partners } from "@/data/site"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/partners" },
   title: "협력업체",
   description: "장비, 보일러, 서플라이, 보험, 법률, 회계. 뉴욕한인세탁협회와 함께 비지니스를 키워가는 협력업체 연락처입니다.",
 }
@@ -23,7 +24,7 @@ export default function PartnersPage() {
           <ul className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
             {partners.map((p, i) => (
               <li key={p.name} className="flex flex-col border-b border-r border-line p-6 sm:p-8" data-reveal style={{ ["--d" as string]: `${(i % 3) * 70}ms` }}>
-                <p className="font-mono text-[0.78rem] tracking-[0.1em] text-blue">{p.kind}</p>
+                <p className="font-mono text-[0.8125rem] tracking-[0.1em] text-blue">{p.kind}</p>
                 <h2 className="mt-2 font-serif text-[1.45rem] font-bold leading-snug">{p.name}</h2>
                 <ul className="mt-3 flex-1 space-y-1 text-[0.97rem] text-muted">
                   {p.lines.map((l) => (

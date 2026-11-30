@@ -41,7 +41,7 @@ export default function DocActions({ target, anchor, className = "" }: { target?
     setTimeout(() => setCopied(false), 2500)
   }
 
-  const btn = "inline-flex min-h-[2.75rem] items-center gap-2 border border-ink/30 px-4 text-[0.95rem] font-semibold transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+  const btn = "chip min-h-[2.75rem] bg-white px-4 text-[0.95rem] font-semibold"
   return (
     <div className={`no-print flex flex-wrap gap-2 ${className}`}>
       <button type="button" onClick={print} className={btn}>

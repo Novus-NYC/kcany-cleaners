@@ -25,7 +25,7 @@ export default function Footer() {
             <div>
               <h2 className="kicker !font-mono text-muted-dark">Contact</h2>
               <address className="mt-4 space-y-2 not-italic">
-                <a href={contact.mapsHref} target="_blank" rel="noreferrer" className="link-u block">
+                <a href={contact.mapsHref} target="_blank" rel="noopener noreferrer" className="link-u block">
                   {contact.addressLine}
                 </a>
                 <a href={contact.phoneHref} className="link-u block">
@@ -79,7 +79,7 @@ export default function Footer() {
             <a href="#main" className="link-u text-steam">
               맨 위로 ↑
             </a>
-            <a href="https://novusnyc.org" target="_blank" rel="noreferrer" className="link-u text-steam">
+            <a href="https://novusnyc.org" target="_blank" rel="noopener noreferrer" className="link-u text-steam">
               Made by Novus
             </a>
           </div>

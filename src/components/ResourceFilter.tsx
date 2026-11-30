@@ -50,10 +50,7 @@ export default function ResourceFilter({ topics }: { topics: Topic[] }) {
     return () => window.removeEventListener("hashchange", open)
   }, [])
 
-  const chip = (active: boolean) =>
-    `inline-flex min-h-[2.75rem] items-center gap-2 border px-4 text-[0.97rem] font-semibold transition-colors ${
-      active ? "border-ink bg-ink text-paper" : "border-ink/25 bg-white hover:border-ink"
-    }`
+  const chip = (active: boolean) => `chip min-h-[2.75rem] px-4 text-[0.97rem] font-semibold ${active ? "" : "bg-white"}`
 
   return (
     <div className="no-print">

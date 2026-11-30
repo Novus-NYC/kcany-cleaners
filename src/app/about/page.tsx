@@ -3,6 +3,7 @@ import { ArrowLink, NextSteps, PageIntro, Photo } from "@/components/ui"
 import { contact, org, pillars, together } from "@/data/site"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "협회소개",
   description: "1978년에 창립된 뉴욕한인세탁협회는 뉴욕에서 가장 오래되고 유서 깊은 한인 협회 중 하나입니다. 대변, 교육, 친목, 상생으로 회원 업소와 함께합니다.",
 }
@@ -13,9 +14,9 @@ export default function AboutPage() {
       <PageIntro
         kicker="About · 협회소개"
         crumb="협회소개"
-        title={"우리에게는\n견뎌낸 저력이 있습니다."}
+        title={"우리에게는\n견뎌낸 저력이\n있습니다."}
         lede="여러 번의 경제 위기와 팬데믹, 이어지는 경기 침체 속에서도 뉴욕의 한인 세탁인들은 잘 견뎌왔습니다. 협회는 그 곁에서 회원들의 대변자가 되어 왔습니다."
-        aside={<Photo media="story/inauguration-2021" sizes="(max-width: 1024px) 100vw, 480px" ratio="4 / 3" caption="2021년 세탁인의 밤 및 제30대 회장 이취임식" priority />}
+        aside={<Photo media="story/inauguration-2021" sizes="(max-width: 1024px) 100vw, 480px" ratio="4 / 3" caption="2021년 세탁인의 밤 및 제30대 회장 이취임식" priority mount="tape" tag={<><b>2021</b>세탁인의 밤</>} />}
       />
 
       {/* story, editorial two-column */}
@@ -57,7 +58,7 @@ export default function AboutPage() {
                   <span className="font-mono text-[0.85rem] text-blue">{i + 1}</span>
                   <div>
                     <h3 className="text-[1.9rem] font-black">{p.title}</h3>
-                    <p className="font-mono text-[0.78rem] uppercase tracking-[0.14em] text-muted">{p.en}</p>
+                    <p className="font-mono text-[0.8125rem] uppercase tracking-[0.14em] text-muted">{p.en}</p>
                   </div>
                 </div>
                 <p className="font-serif text-[1.2rem] font-bold leading-snug md:col-span-3">{p.lede}</p>
@@ -81,7 +82,7 @@ export default function AboutPage() {
               자료실 보기
             </ArrowLink>
           </article>
-          <article className="lg:mt-24">
+          <article>
             <Photo media="story/golf-2021" sizes="(max-width: 1024px) 100vw, 600px" ratio="3 / 2" caption="2021년 세탁협회 골프대회, Pineridge Golf Course" />
             <h3 className="mt-8 text-[1.6rem] font-bold">회원을 위한 행사</h3>
             <p className="mt-3 text-muted">

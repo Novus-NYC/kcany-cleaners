@@ -5,12 +5,12 @@ import Nav from "@/components/Nav"
 import Footer from "@/components/Footer"
 import RevealObserver from "@/components/RevealObserver"
 import { contact, org } from "@/data/site"
-import { SIZE_SCRIPT } from "@/lib/textSize"
 
 const serif = Noto_Serif_KR({
   weight: ["700", "900"],
   subsets: ["latin"],
   preload: false,
+  // swap: the display serif is the identity, so it always arrives (headline line breaks are fixed, see .split-line)
   display: "swap",
   variable: "--font-serif",
 })
@@ -18,7 +18,8 @@ const sans = IBM_Plex_Sans_KR({
   weight: ["400", "600"],
   subsets: ["latin"],
   preload: false,
-  display: "swap",
+  // optional: on a slow first visit body text stays in the system font rather than re-wrapping (CLS)
+  display: "optional",
   variable: "--font-sans",
 })
 const mono = IBM_Plex_Mono({
@@ -75,11 +76,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" + SIZE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" }} />
       </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-sky focus:px-4 focus:py-2 focus:text-ink">
-          본문 바로가기
+          본문 바로가기 <span lang="en">(Skip to content)</span>
         </a>
         <Nav />
         <main id="main">{children}</main>

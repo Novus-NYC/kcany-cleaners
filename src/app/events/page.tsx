@@ -1,12 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { NextSteps, PageIntro } from "@/components/ui"
-import { dateParts } from "@/data/content"
+import Image from "next/image"
+import { dateParts, getNews } from "@/data/content"
 import { contact, events, nextGathering } from "@/data/site"
 
 export const revalidate = 86400
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/events" },
   title: "행사",
   description: "뉴욕한인세탁협회의 세미나, 세탁인 모임, 신년 파티, 시정부 간담회 일정과 지난 행사 기록입니다.",
 }
@@ -22,13 +24,26 @@ export default function EventsPage() {
       <PageIntro
         kicker="Events · 행사"
         crumb="행사"
-        title="모이면 정보가 되고, 힘이 됩니다."
+        title={"모이면 정보가 되고,\n힘이 됩니다."}
         lede="세미나와 세탁인 모임, 신년 파티와 송년의 밤. 협회 행사는 모두 회원을 위한 자리입니다."
+        aside={
+          <a href="#upcoming" className="intro-ticket group">
+            <span className="font-mono text-[0.875rem] tracking-[0.1em] text-muted">다음 모임</span>
+            <span className="mt-2 block font-serif text-[3.6rem] font-black leading-none sm:text-[4.4rem]">{nextGathering.label.split(" · ")[0]}</span>
+            <span className="perf my-5 block text-ink" aria-hidden="true" />
+            <span className="block font-serif text-[1.25rem] font-bold leading-snug">{nextGathering.label.split(" · ")[1] ?? nextGathering.label}</span>
+            <span className="mt-2 block text-[0.95rem] opacity-75">{nextGathering.note}</span>
+            <span className="mt-4 inline-flex items-center gap-2 font-semibold">
+              <span className="link-u">일정 보기</span>
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </span>
+          </a>
+        }
       />
 
       <section className="bg-paper" data-theme="light">
         <div className="shell py-16 sm:py-20">
-          <h2 className="kicker text-muted">Upcoming</h2>
+          <h2 className="kicker text-muted" id="upcoming">Upcoming · 다가오는 행사</h2>
           {upcoming.length > 0 ? (
             <ul className="mt-6 grid gap-4">
               {upcoming.map((e) => (
@@ -71,14 +86,15 @@ export default function EventsPage() {
 
 function EventRow({ e, highlight }: { e: (typeof events)[number]; highlight?: boolean }) {
   const d = dateParts(e.date)
+  const photo = e.news ? getNews(e.news)?.images[0] : undefined
   const inner = (
     <>
       <span className={`flex w-[5.5rem] shrink-0 flex-col items-center justify-center py-2 ${highlight ? "bg-blue text-white" : "bg-paper-2"}`}>
-        <span className="font-mono text-[0.72rem] tracking-[0.1em]">{d.y}</span>
+        <span className="font-mono text-[0.8rem] tracking-[0.06em]">{d.y}</span>
         <span className="font-serif text-[1.6rem] font-black leading-none">
           {d.m}.{d.d}
         </span>
-        <span className="font-mono text-[0.72rem]">{d.wd}요일</span>
+        <span className="font-mono text-[0.8rem]">{d.wd}요일</span>
       </span>
       <span className="flex-1">
         <span className="block font-serif text-[1.25rem] font-bold leading-snug">{e.news ? <span className="link-u">{e.title}</span> : e.title}</span>
@@ -86,8 +102,13 @@ function EventRow({ e, highlight }: { e: (typeof events)[number]; highlight?: bo
           {e.time} · {e.place}
         </span>
       </span>
+      {photo && (
+        <span className="relative hidden aspect-[4/3] w-28 shrink-0 overflow-hidden bg-paper-2 sm:block">
+          <Image src={photo.src} alt="" width={224} height={168} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        </span>
+      )}
       {e.news && (
-        <span className="hidden font-mono text-[0.8rem] text-blue sm:block" aria-hidden="true">
+        <span className="hidden font-mono text-[0.85rem] text-blue transition-transform duration-300 group-hover:translate-x-1 sm:block" aria-hidden="true">
           후기 →
         </span>
       )}
